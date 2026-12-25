@@ -18,7 +18,9 @@ const heroTexto =
   dados.identidade?.frase ||
   'A Catiteo faz sites, identidade visual e marketing digital em Brasília. O trabalho é direto, com quem executa o projeto.'
 const email = dados.contato?.email || 'contato@catiteo.com'
-const destaques = portfolio.slice(0, 2)
+const destaques = ['raquel', 'mikael']
+  .map((id) => portfolio.find((item) => item.id === id))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item))
 ---
 
 <Base

@@ -3,6 +3,7 @@ import type { Vitrine } from './vitrine'
 import { marcaDoSite, urlMidiaVitrine } from './vitrine'
 import { telefoneE164 } from './telefone'
 import { EMAIL_PADRAO, INSTAGRAM_URL } from '../data/fallback'
+import { semTelefoneExplicito } from './texto'
 
 /** Fallback público enquanto o DNS de catiteo.com ainda não virou. */
 export const SITE_PUBLICO_PADRAO = 'https://catiteo.estudiosites.com.br'
@@ -50,7 +51,7 @@ export function absoluto(caminho: string, base = urlDoSite()): string {
 }
 
 export function truncarMeta(texto: string, max = 155): string {
-  const limpo = texto.replace(/\s+/g, ' ').trim()
+  const limpo = semTelefoneExplicito(texto).replace(/\s+/g, ' ').trim()
   if (limpo.length <= max) return limpo
   return `${limpo.slice(0, max - 1).trimEnd()}…`
 }
@@ -72,7 +73,7 @@ export function imagemSocial(dados: Vitrine): string {
 
 export function dadosNegocioJsonLd(dados: Vitrine, paginaUrl: string) {
   const nome = marcaDoSite(dados)
-  const descricao = dados.identidade?.descricao?.trim() || DESCRICAO_SEO_PADRAO
+  const descricao = semTelefoneExplicito(dados.identidade?.descricao?.trim() || DESCRICAO_SEO_PADRAO)
   const telefone = telefoneE164(dados.contato?.whatsapp?.numero)
   const email = dados.contato?.email?.trim() || EMAIL_PADRAO
   const instagram = dados.contato?.instagram?.url?.trim() || INSTAGRAM_URL

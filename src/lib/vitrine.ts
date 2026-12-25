@@ -1,6 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { fallback, WHATSAPP_EXIBICAO, WHATSAPP_PADRAO } from '../data/fallback'
 import { digitosComPais, ehTelefoneFalso, exibicaoDeNumero } from './telefone'
+import { semTelefoneExplicito } from './texto'
 
 export type MidiaVitrine = {
   url?: string
@@ -215,10 +216,18 @@ function listaSemFotografia(lista: Array<{ titulo?: string; texto?: string; perg
 
 function faqLimpo(dados: Vitrine): Vitrine['faq'] {
   const lista = listaSemFotografia(dados.faq) ? dados.faq : fallback.faq
-  return lista?.map((item) => ({
-    ...item,
-    resposta: String(item.resposta || '').replace(/\(61\)\s*99999-9999/g, WHATSAPP_EXIBICAO),
-  }))
+  return lista?.map((item) => {
+    const contato = /como falo com a ag[eê]ncia catiteo/i.test(item.pergunta)
+    const respostaFallback = fallback.faq?.find((faq) => faq.id === 'contato')?.resposta
+    return {
+      ...item,
+      resposta: contato && respostaFallback
+        ? respostaFallback
+        : semTelefoneExplicito(
+            String(item.resposta || '').replace(/\(61\)\s*99999-9999/g, 'o botão de WhatsApp do site'),
+          ),
+    }
+  })
 }
 
 function portfolioSeguro(): Vitrine['portfolio'] {
@@ -239,7 +248,9 @@ export function mesclarComFallback(dados: Vitrine): Vitrine {
       especialidade:
         textoDoPainel(dados.identidade?.especialidade) || fallback.identidade?.especialidade,
       frase: textoDoPainel(dados.identidade?.frase) || fallback.identidade?.frase,
-      descricao: textoDoPainel(dados.identidade?.descricao) || fallback.identidade?.descricao,
+      descricao:
+        semTelefoneExplicito(textoDoPainel(dados.identidade?.descricao) || '') ||
+        fallback.identidade?.descricao,
       tituloSeo: textoDoPainel(dados.identidade?.tituloSeo) || fallback.identidade?.tituloSeo,
       cidade: textoDoPainel(dados.identidade?.cidade) || fallback.identidade?.cidade,
       uf: textoDoPainel(dados.identidade?.uf) || fallback.identidade?.uf,

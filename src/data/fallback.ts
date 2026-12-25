@@ -21,7 +21,7 @@ export const fallback: Vitrine = {
     cidade: 'Brasília',
     uf: 'DF',
     descricao:
-      'Agência Catiteo: criação de sites personalizados, design gráfico, identidade visual e marketing digital em Brasília–DF. Fale no WhatsApp (61) 3263-0434.',
+      'Agência Catiteo: criação de sites personalizados, design gráfico, identidade visual e marketing digital em Brasília–DF. Fale pelo WhatsApp do site.',
     tituloSeo: 'Agência Catiteo | Sites e Marketing Digital em Brasília–DF',
   },
   analytics: { gaId: GA4_PADRAO },
@@ -221,7 +221,7 @@ export const fallback: Vitrine = {
       id: 'contato',
       pergunta: 'Como falo com a Agência Catiteo?',
       resposta:
-        'Pelo WhatsApp (61) 3263-0434 ou pelo e-mail contato@catiteo.com. O atendimento é de segunda a sexta, das 8h às 19h.',
+        'Pelo botão de WhatsApp do site ou pelo e-mail contato@catiteo.com. O atendimento é de segunda a sexta, das 8h às 19h.',
       ordem: 5,
     },
   ],
