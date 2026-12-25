@@ -126,10 +126,18 @@ async function guardarVitrineNoCache(url: string, dados: Vitrine): Promise<void>
   }
 }
 
+const SEMENTE_FOTOGRAFIA =
+  /fot[oó]graf|casamento|o seu dia,\s*contado|verdade e leveza|cobertura do meu casamento/i
+
+function ehSementeDeFotografia(texto: string): boolean {
+  return SEMENTE_FOTOGRAFIA.test(texto)
+}
+
 function textoDoPainel(valor: unknown): string | undefined {
   if (typeof valor !== 'string') return undefined
   const texto = valor.trim()
-  return texto || undefined
+  if (!texto || ehSementeDeFotografia(texto)) return undefined
+  return texto
 }
 
 function urlHttps(valor: unknown): string | undefined {
@@ -173,8 +181,16 @@ function numeroWhatsapp(dados: Vitrine): string {
 }
 
 function servicosDoPainel(dados: Vitrine): Vitrine['servicos'] {
-  if (dados.servicos?.length) return dados.servicos
-  const pacotes = dados.pacotes?.filter((item) => item.nome?.trim()) ?? []
+  const servicos = dados.servicos?.filter(
+    (item) => item.titulo?.trim() && !ehSementeDeFotografia(`${item.titulo} ${item.texto || ''}`),
+  )
+  if (servicos?.length) return servicos
+  const pacotes =
+    dados.pacotes?.filter(
+      (item) =>
+        item.nome?.trim() &&
+        !ehSementeDeFotografia(`${item.nome} ${item.descricao || ''} ${item.resumo || ''} ${item.chamada || ''}`),
+    ) ?? []
   if (pacotes.length >= 4) {
     return pacotes.slice(0, 4).map((item, indice) => ({
       id: item.id,
@@ -186,8 +202,13 @@ function servicosDoPainel(dados: Vitrine): Vitrine['servicos'] {
   return fallback.servicos
 }
 
+function listaSemFotografia(lista: Array<{ titulo?: string; texto?: string; pergunta?: string; resposta?: string }> | undefined): boolean {
+  if (!lista?.length) return false
+  return lista.every((item) => !ehSementeDeFotografia(`${item.titulo || ''} ${item.texto || ''} ${item.pergunta || ''} ${item.resposta || ''}`))
+}
+
 function faqLimpo(dados: Vitrine): Vitrine['faq'] {
-  const lista = dados.faq?.length ? dados.faq : fallback.faq
+  const lista = listaSemFotografia(dados.faq) ? dados.faq : fallback.faq
   return lista?.map((item) => ({
     ...item,
     resposta: String(item.resposta || '').replace(/\(61\)\s*99999-9999/g, WHATSAPP_EXIBICAO),
@@ -230,8 +251,8 @@ export function mesclarComFallback(dados: Vitrine): Vitrine {
       resumo: textoDoPainel(dados.sobre?.resumo) || fallback.sobre?.resumo,
       corpo: textoDoPainel(dados.sobre?.corpo) || fallback.sobre?.corpo,
     },
-    diferenciais: dados.diferenciais?.length ? dados.diferenciais : fallback.diferenciais,
-    comoFunciona: dados.comoFunciona?.length ? dados.comoFunciona : fallback.comoFunciona,
+    diferenciais: listaSemFotografia(dados.diferenciais) ? dados.diferenciais : fallback.diferenciais,
+    comoFunciona: listaSemFotografia(dados.comoFunciona) ? dados.comoFunciona : fallback.comoFunciona,
     servicos: servicosDoPainel(dados),
     portfolio: portfolioSeguro(),
     faq: faqLimpo(dados),
