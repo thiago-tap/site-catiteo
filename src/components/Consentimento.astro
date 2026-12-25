@@ -56,13 +56,9 @@ const ativo = Boolean(gaId || gtmId)
           }
 
         function conceder() {
+          window.__consentimentoCatiteo = 'aceito'
           window.gtag!('consent', 'update', { analytics_storage: 'granted' })
           window.__carregarTagsGoogle?.()
-          window.gtag!('event', 'page_view', {
-            page_title: document.title,
-            page_location: location.href,
-            page_path: location.pathname,
-          })
         }
 
         function aplicar(valor: 'aceito' | 'recusado' | null, { persistir }: { persistir: boolean }) {
@@ -78,8 +74,11 @@ const ativo = Boolean(gaId || gtmId)
             aviso.hidden = true
             conceder()
           } else if (valor === 'recusado') {
+            const jaCarregou = Boolean(window.__tagsGoogleCarregadas)
+            window.__consentimentoCatiteo = 'recusado'
             aviso.hidden = true
             window.gtag!('consent', 'update', { analytics_storage: 'denied' })
+            if (jaCarregou) location.reload()
           } else {
             aviso.hidden = false
             window.gtag!('consent', 'update', { analytics_storage: 'denied' })

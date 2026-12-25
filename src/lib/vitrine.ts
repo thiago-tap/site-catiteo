@@ -110,6 +110,8 @@ async function guardarVitrineNoCache(url: string, dados: Vitrine): Promise<void>
   const cache = cacheDoWorker()
   if (!cache) return
   try {
+    const atual = await vitrineDoCache(url)
+    if (atual && instanteDaVitrine(atual) > instanteDaVitrine(dados)) return
     await cache.put(
       new Request(url),
       new Response(JSON.stringify(dados), {
@@ -128,6 +130,31 @@ function textoDoPainel(valor: unknown): string | undefined {
   if (typeof valor !== 'string') return undefined
   const texto = valor.trim()
   return texto || undefined
+}
+
+function urlHttps(valor: unknown): string | undefined {
+  const texto = textoDoPainel(valor)
+  if (!texto) return undefined
+  try {
+    const url = new URL(texto)
+    return url.protocol === 'https:' ? url.toString() : undefined
+  } catch {
+    return undefined
+  }
+}
+
+function instanteDaVitrine(dados: Vitrine): number {
+  const bruto = typeof dados.geradoEm === 'string' ? Date.parse(dados.geradoEm) : Number.NaN
+  return Number.isFinite(bruto) ? bruto : 0
+}
+
+function mesclarComSeguranca(dados: Vitrine | null | undefined): Vitrine {
+  try {
+    if (!dados || typeof dados !== 'object') return mesclarComFallback(fallback)
+    return mesclarComFallback(dados)
+  } catch {
+    return mesclarComFallback(fallback)
+  }
 }
 
 function analyticsMesclado(dados: Vitrine): { gaId: string; gtmId: string } {
@@ -163,7 +190,7 @@ function faqLimpo(dados: Vitrine): Vitrine['faq'] {
   const lista = dados.faq?.length ? dados.faq : fallback.faq
   return lista?.map((item) => ({
     ...item,
-    resposta: item.resposta.replace(/\(61\)\s*99999-9999/g, WHATSAPP_EXIBICAO),
+    resposta: String(item.resposta || '').replace(/\(61\)\s*99999-9999/g, WHATSAPP_EXIBICAO),
   }))
 }
 
@@ -225,7 +252,7 @@ export function mesclarComFallback(dados: Vitrine): Vitrine {
       },
       email: textoDoPainel(dados.contato?.email) || fallback.contato?.email,
       facebook: {
-        url: textoDoPainel(dados.contato?.facebook?.url) || fallback.contato?.facebook?.url,
+        url: urlHttps(dados.contato?.facebook?.url) || fallback.contato?.facebook?.url,
         rotulo: fallback.contato?.facebook?.rotulo,
       },
     },
@@ -253,7 +280,7 @@ export async function buscarVitrine(): Promise<Vitrine> {
   if (!url) return fallback
 
   const emCache = await vitrineDoCache(url)
-  if (emCache) return mesclarComFallback(emCache)
+  if (emCache) return mesclarComSeguranca(emCache)
 
   try {
     const resposta = await fetch(url, {
@@ -261,12 +288,12 @@ export async function buscarVitrine(): Promise<Vitrine> {
       signal: AbortSignal.timeout(2_500),
       cf: { cacheTtl: CACHE_VITRINE_SEGUNDOS, cacheEverything: true },
     } as RequestInit)
-    if (!resposta.ok) return mesclarComFallback(fallback)
+    if (!resposta.ok) return mesclarComSeguranca(fallback)
     const dados = (await resposta.json()) as Vitrine
     await guardarVitrineNoCache(url, dados)
-    return mesclarComFallback(dados)
+    return mesclarComSeguranca(dados)
   } catch {
-    return mesclarComFallback(fallback)
+    return mesclarComSeguranca(fallback)
   }
 }
 

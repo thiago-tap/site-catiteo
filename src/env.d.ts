@@ -5,6 +5,7 @@ interface Window {
   gtag?: (...args: unknown[]) => void
   __tagsGoogleCarregadas?: boolean
   __carregarTagsGoogle?: () => void
+  __consentimentoCatiteo?: 'aceito' | 'recusado'
 }
 
 interface ImportMetaEnv {

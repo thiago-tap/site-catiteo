@@ -10,7 +10,14 @@ type Props = {
 const { dados, whatsapp } = Astro.props
 const email = dados.contato?.email || EMAIL_PADRAO
 const telefone = dados.contato?.whatsapp?.exibicao || WHATSAPP_EXIBICAO
-const facebook = dados.contato?.facebook?.url || FACEBOOK_URL
+const facebookBruto = dados.contato?.facebook?.url || FACEBOOK_URL
+let facebook = FACEBOOK_URL
+try {
+  const url = new URL(facebookBruto)
+  if (url.protocol === 'https:') facebook = url.toString()
+} catch {
+  facebook = FACEBOOK_URL
+}
 const horario = dados.contato?.horario || 'SEG–SEX 08:00–19:00'
 const cnpj = dados.contato?.cnpj || CNPJ
 const ano = new Date().getFullYear()

@@ -13,6 +13,17 @@ const etapas = [...(dados.comoFunciona || [])].sort((a, b) => a.ordem - b.ordem)
 const portfolio = [...(dados.portfolio || [])].sort((a, b) => a.ordem - b.ordem)
 const faq = [...(dados.faq || [])].sort((a, b) => a.ordem - b.ordem)
 const paginaUrl = `${urlDoSite()}/`
+const heroTitulo =
+  dados.inicio?.especialidade ||
+  dados.identidade?.especialidade ||
+  'Agência de Marketing Digital & Criação de Sites em Brasília–DF'
+const heroTexto =
+  dados.identidade?.frase ||
+  'A Catiteo cria sites personalizados, identidade visual e campanhas de marketing digital para empresas que querem ser encontradas, transmitir confiança e conversar com o cliente certo.'
+const lema = dados.identidade?.lema || 'Juntos brilhamos mais forte!'
+const email = dados.contato?.email || 'contato@catiteo.com'
+const telefone = dados.contato?.whatsapp?.exibicao || '(61) 3263-0434'
+const cidade = [dados.identidade?.cidade, dados.identidade?.uf].filter(Boolean).join('–') || 'Brasília–DF'
 ---
 
 <Base
@@ -26,12 +37,9 @@ const paginaUrl = `${urlDoSite()}/`
   <section class="hero">
     <div class="wrap hero__grade">
       <div>
-        <p class="olho">Brasília–DF</p>
-        <h1>Agência de Marketing Digital &amp; Criação de Sites em Brasília–DF</h1>
-        <p class="hero__texto">
-          A Catiteo cria sites personalizados, identidade visual e campanhas de marketing digital para empresas
-          que querem ser encontradas, transmitir confiança e conversar com o cliente certo.
-        </p>
+        <p class="olho">{cidade}</p>
+        <h1>{heroTitulo}</h1>
+        <p class="hero__texto">{heroTexto}</p>
         <div class="hero__acoes">
           <a class="btn btn--primario" href={whatsapp} target="_blank" rel="noopener noreferrer">
             Falar no WhatsApp
@@ -41,7 +49,7 @@ const paginaUrl = `${urlDoSite()}/`
         </div>
       </div>
       <aside class="hero__painel" aria-hidden="true">
-        <p>Juntos brilhamos mais forte!</p>
+        <p>{lema}</p>
         <ul>
           <li>Sites sob medida</li>
           <li>Marca e design</li>
@@ -153,9 +161,9 @@ const paginaUrl = `${urlDoSite()}/`
       </p>
       <div class="hero__acoes">
         <a class="btn btn--primario" href={whatsapp} target="_blank" rel="noopener noreferrer">
-          Chamar no WhatsApp (61) 3263-0434
+          Chamar no WhatsApp {telefone}
         </a>
-        <a class="btn btn--linha" href="mailto:contato@catiteo.com">contato@catiteo.com</a>
+        <a class="btn btn--linha" href={`mailto:${email}`}>{email}</a>
       </div>
     </div>
   </section>

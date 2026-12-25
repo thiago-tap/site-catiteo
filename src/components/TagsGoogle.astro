@@ -39,15 +39,17 @@ const gtmJson = JSON.stringify(gtmId)
           function instalado(){ return !!window.__tagsGoogleCarregadas; }
           function instalar(){
             if(instalado()) return;
-            var aceite=false;
-            try{aceite=localStorage.getItem(chave)==='aceito';}catch(e){}
+            var aceite=window.__consentimentoCatiteo==='aceito';
+            if(!aceite){try{aceite=localStorage.getItem(chave)==='aceito';}catch(e){}}
             if(!aceite) return;
             window.__tagsGoogleCarregadas=true;
+            function falhou(){ window.__tagsGoogleCarregadas=false; }
             if(gtmId){
               (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
                 var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
                 j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
                 j.setAttribute('data-cfasync','false');
+                j.onerror=falhou;
                 f.parentNode.insertBefore(j,f);
               })(window,document,'script','dataLayer',gtmId);
             }
@@ -56,6 +58,7 @@ const gtmJson = JSON.stringify(gtmId)
               s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+gaId;
               s.setAttribute('data-cfasync','false');
               s.onload=function(){gtag('js',new Date());gtag('config',gaId);};
+              s.onerror=falhou;
               document.head.appendChild(s);
             }
           }
