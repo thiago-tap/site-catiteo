@@ -13,17 +13,12 @@ const etapas = [...(dados.comoFunciona || [])].sort((a, b) => a.ordem - b.ordem)
 const portfolio = [...(dados.portfolio || [])].sort((a, b) => a.ordem - b.ordem)
 const faq = [...(dados.faq || [])].sort((a, b) => a.ordem - b.ordem)
 const paginaUrl = `${urlDoSite()}/`
-const heroTitulo =
-  dados.inicio?.especialidade ||
-  dados.identidade?.especialidade ||
-  'Agência de Marketing Digital & Criação de Sites em Brasília–DF'
+const heroTitulo = 'Sites e marketing digital feitos em Brasília.'
 const heroTexto =
   dados.identidade?.frase ||
-  'A Catiteo cria sites personalizados, identidade visual e campanhas de marketing digital para empresas que querem ser encontradas, transmitir confiança e conversar com o cliente certo.'
-const lema = dados.identidade?.lema || 'Juntos brilhamos mais forte!'
+  'A Catiteo faz sites, identidade visual e marketing digital em Brasília. O trabalho é direto, com quem executa o projeto.'
 const email = dados.contato?.email || 'contato@catiteo.com'
-const telefone = dados.contato?.whatsapp?.exibicao || '(61) 3263-0434'
-const cidade = [dados.identidade?.cidade, dados.identidade?.uf].filter(Boolean).join('–') || 'Brasília–DF'
+const destaques = portfolio.slice(0, 2)
 ---
 
 <Base
@@ -36,41 +31,39 @@ const cidade = [dados.identidade?.cidade, dados.identidade?.uf].filter(Boolean).
 >
   <section class="hero">
     <div class="wrap hero__grade">
-      <div>
-        <p class="olho">{cidade}</p>
+      <div class="hero__copy">
+        <p class="hero__lugar">Agência Catiteo · Brasília, DF</p>
         <h1>{heroTitulo}</h1>
         <p class="hero__texto">{heroTexto}</p>
         <div class="hero__acoes">
           <a class="btn btn--primario" href={whatsapp} target="_blank" rel="noopener noreferrer">
             Falar no WhatsApp
           </a>
-          <a class="btn btn--linha" href="#portfolio">Ver portfólio</a>
-          <a class="btn btn--linha" href="#servicos">Ver serviços</a>
+          <a class="btn btn--texto" href="#portfolio">Ver projetos</a>
         </div>
       </div>
-      <aside class="hero__painel" aria-hidden="true">
-        <p>{lema}</p>
-        <ul>
-          <li>Sites sob medida</li>
-          <li>Marca e design</li>
-          <li>SEO, mídia e redes</li>
-        </ul>
-      </aside>
+      <div class="hero__vitrine" aria-hidden="true">
+        {
+          destaques.map((item, indice) => (
+            <figure class={indice === 0 ? 'hero__tela hero__tela--principal' : 'hero__tela hero__tela--apoio'}>
+              <img src={item.imagem} alt="" width="1280" height="800" />
+            </figure>
+          ))
+        }
+      </div>
     </div>
   </section>
 
   <section class="secao" id="servicos">
     <div class="wrap">
-      <p class="olho">Serviços</p>
-      <h2>O que a Catiteo faz pela sua empresa</h2>
+      <h2>Serviços</h2>
       <p class="secao__intro">
-        Quatro frentes que se complementam: presença digital, visual, marca e divulgação.
+        Site, marca e divulgação no mesmo escritório. Cada frente tem um entregável claro.
       </p>
-      <div class="grade-2">
+      <div class="indice">
         {
-          servicos.map((item, indice) => (
-            <article class="cartao">
-              <span class="cartao__num">{String(indice + 1).padStart(2, '0')}</span>
+          servicos.map((item) => (
+            <article class="indice__item">
               <h3>{item.titulo}</h3>
               <p>{item.texto}</p>
             </article>
@@ -80,32 +73,34 @@ const cidade = [dados.identidade?.cidade, dados.identidade?.uf].filter(Boolean).
     </div>
   </section>
 
-  <section class="secao secao--alt" id="sobre">
-    <div class="wrap">
-      <p class="olho">Sobre</p>
-      <h2>{dados.sobre?.titulo || 'Sobre a Agência Catiteo'}</h2>
-      <p class="secao__intro">{dados.sobre?.resumo}</p>
-      <p class="sobre__corpo">{dados.sobre?.corpo}</p>
-      <div class="grade-2">
-        {
-          diferenciais.map((item) => (
-            <article class="cartao cartao--limpo">
-              <h3>{item.titulo}</h3>
-              <p>{item.texto}</p>
-            </article>
-          ))
-        }
+  <section class="secao secao--sobre" id="sobre">
+    <div class="wrap sobre">
+      <div>
+        <h2>{dados.sobre?.titulo || 'Sobre a Agência Catiteo'}</h2>
+        <p class="secao__intro">{dados.sobre?.resumo}</p>
       </div>
+      <div>
+        <p class="sobre__corpo">{dados.sobre?.corpo}</p>
+        <dl class="sobre__lista">
+          {
+            diferenciais.map((item) => (
+              <div>
+                <dt>{item.titulo}</dt>
+                <dd>{item.texto}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+    <div class="wrap">
       <h3 class="subtitulo">Como trabalhamos</h3>
       <ol class="passos">
         {
-          etapas.map((item, indice) => (
+          etapas.map((item) => (
             <li>
-              <span>{String(indice + 1).padStart(2, '0')}</span>
-              <div>
-                <h3>{item.titulo}</h3>
-                <p>{item.texto}</p>
-              </div>
+              <h3>{item.titulo}</h3>
+              <p>{item.texto}</p>
             </li>
           ))
         }
@@ -113,20 +108,22 @@ const cidade = [dados.identidade?.cidade, dados.identidade?.uf].filter(Boolean).
     </div>
   </section>
 
-  <section class="secao" id="portfolio">
+  <section class="secao secao--portfolio" id="portfolio">
     <div class="wrap">
-      <p class="olho">Portfólio</p>
-      <h2>Sites no ar, feitos pela Catiteo</h2>
-      <p class="secao__intro">Projetos institucionais publicados e em uso pelos clientes.</p>
-      <div class="grade-2">
+      <h2>Projetos no ar</h2>
+      <p class="secao__intro">Quatro sites institucionais publicados e em uso pelos clientes.</p>
+      <div class="obras">
         {
           portfolio.map((item) => (
             <a class="obra" href={item.url} target="_blank" rel="noopener noreferrer">
-              <img src={item.imagem} alt={item.alt} width="1280" height="800" loading="lazy" />
-              <div class="obra__meta">
-                <p>{item.categoria}</p>
-                <h3>{item.nome}</h3>
-              </div>
+              <span class="obra__moldura">
+                <img src={item.imagem} alt={item.alt} width="1280" height="800" loading="lazy" />
+              </span>
+              <span class="obra__meta">
+                <span class="obra__tipo">{item.categoria}</span>
+                <strong>{item.nome}</strong>
+                <span class="obra__link">Abrir o site</span>
+              </span>
             </a>
           ))
         }
@@ -134,10 +131,9 @@ const cidade = [dados.identidade?.cidade, dados.identidade?.uf].filter(Boolean).
     </div>
   </section>
 
-  <section class="secao secao--alt" id="faq">
-    <div class="wrap wrap--estreito">
-      <p class="olho">FAQ</p>
-      <h2>Perguntas frequentes</h2>
+  <section class="secao" id="faq">
+    <div class="wrap">
+      <h2>Dúvidas</h2>
       <div class="faq">
         {
           faq.map((item) => (
@@ -153,17 +149,16 @@ const cidade = [dados.identidade?.cidade, dados.identidade?.uf].filter(Boolean).
 
   <section class="secao contato" id="contato">
     <div class="wrap contato__caixa">
-      <p class="olho">Contato</p>
       <h2>Vamos conversar sobre o seu projeto</h2>
       <p>
-        Conte o que a sua empresa precisa. Respondemos no WhatsApp em horário comercial e montamos o próximo
-        passo com clareza.
+        Conte o que a empresa precisa. Respondemos no WhatsApp em horário comercial e combinamos o próximo
+        passo.
       </p>
       <div class="hero__acoes">
         <a class="btn btn--primario" href={whatsapp} target="_blank" rel="noopener noreferrer">
-          Chamar no WhatsApp {telefone}
+          Iniciar conversa no WhatsApp
         </a>
-        <a class="btn btn--linha" href={`mailto:${email}`}>{email}</a>
+        <a class="btn btn--texto" href={`mailto:${email}`}>{email}</a>
       </div>
     </div>
   </section>

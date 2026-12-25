@@ -17,7 +17,8 @@ export const fallback: Vitrine = {
     nome: 'Agência Catiteo',
     nomeDoSite: 'Agência Catiteo',
     especialidade: 'Agência de Marketing Digital e Criação de Sites',
-    frase: 'Sites, identidade visual e marketing digital para empresas que querem ser encontradas.',
+    frase:
+      'A Catiteo faz sites, identidade visual e marketing digital em Brasília. O trabalho é direto, com quem executa o projeto.',
     lema: 'Juntos brilhamos mais forte!',
     cidade: 'Brasília',
     uf: 'DF',
@@ -34,9 +35,9 @@ export const fallback: Vitrine = {
     titulo: 'Sobre a Agência Catiteo',
     subtitulo: 'Brasília–DF',
     resumo:
-      'A Catiteo cria sites, marcas e campanhas para negócios que precisam de uma presença digital séria, bonita e fácil de usar.',
+      'Agência de Brasília, com trabalho próximo e entrega feita por quem desenha e publica o projeto.',
     corpo:
-      'Somos uma agência de marketing digital e criação de sites em Brasília. Unimos estratégia, design e tecnologia para que cada projeto tenha um objetivo claro: apresentar a empresa com credibilidade e abrir caminho para o contato do cliente. Do primeiro briefing à publicação, o trabalho é próximo, com prazos combinados e comunicação direta pelo WhatsApp.',
+      'A Catiteo atende empresas, escritórios, igrejas e organizações que precisam ser encontradas e parecer confiáveis na internet. Cuidamos do site, da marca e da divulgação sem intermediário: o briefing, a criação e a publicação passam pela mesma equipe. O combinado é clareza de escopo, prazo e retorno pelo WhatsApp, de segunda a sexta.',
   },
   diferenciais: [
     {
