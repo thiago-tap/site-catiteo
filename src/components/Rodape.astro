@@ -1,0 +1,44 @@
+---
+import { CNPJ, EMAIL_PADRAO, FACEBOOK_URL, WHATSAPP_EXIBICAO } from '../data/fallback'
+import type { Vitrine } from '../lib/vitrine'
+
+type Props = {
+  dados: Vitrine
+  whatsapp: string
+}
+
+const { dados, whatsapp } = Astro.props
+const email = dados.contato?.email || EMAIL_PADRAO
+const telefone = dados.contato?.whatsapp?.exibicao || WHATSAPP_EXIBICAO
+const facebook = dados.contato?.facebook?.url || FACEBOOK_URL
+const horario = dados.contato?.horario || 'SEG–SEX 08:00–19:00'
+const cnpj = dados.contato?.cnpj || CNPJ
+const ano = new Date().getFullYear()
+---
+
+<footer class="rodape">
+  <div class="wrap rodape__grade">
+    <div>
+      <img class="rodape__logo" src="/logo-escuro.png" alt="Catiteo — Juntos brilhamos mais forte!" width="220" height="59" />
+      <p>Agência de marketing digital e criação de sites em Brasília–DF.</p>
+    </div>
+    <div>
+      <h2>Contato</h2>
+      <p>Agência Catiteo<br />Brasília – DF</p>
+      <p>CNPJ {cnpj}</p>
+      <p>{horario}</p>
+      <p><a href={`mailto:${email}`}>{email}</a></p>
+      <p><a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {telefone}</a></p>
+    </div>
+    <div>
+      <h2>Links</h2>
+      <p><a href={facebook} target="_blank" rel="noopener noreferrer">Facebook</a></p>
+      <p><a href="/politica-de-privacidade/">Política de privacidade</a></p>
+      <p><a href="/politica-de-cookies/">Política de cookies</a></p>
+      <p><button type="button" class="rodape__cookies" data-reabrir-consentimento>Preferências de cookies</button></p>
+    </div>
+  </div>
+  <div class="wrap rodape__base">
+    <p>© {ano} Agência Catiteo</p>
+  </div>
+</footer>

@@ -1,0 +1,40 @@
+{
+  "name": "site-catiteo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "build": "astro build",
+    "build:rapido": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4321"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.11",
+    "@fontsource/montserrat": "^5.2.8",
+    "@fontsource/rubik": "^5.2.8",
+    "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "wrangler": "^4.171.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.28.2",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd",
+      "sharp"
+    ],
+    "overrides": {
+      "undici@^7": "7.30.2",
+      "undici@^8": "8.12.4",
+      "ws": "8.23.1",
+      "cross-spawn": "7.1.2",
+      "css-what": "8.1.0"
+    }
+  }
+}

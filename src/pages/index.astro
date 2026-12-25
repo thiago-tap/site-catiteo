@@ -1,0 +1,162 @@
+---
+import Base from '../layouts/Base.astro'
+import { dadosNegocioJsonLd, faqJsonLd, tituloSeoDaVitrine, urlDoSite } from '../lib/seo'
+import { buscarVitrine, linkWhatsapp } from '../lib/vitrine'
+
+const dados = await buscarVitrine()
+const whatsapp = linkWhatsapp(dados)
+const titulo = tituloSeoDaVitrine(dados)
+const descricao = dados.identidade?.descricao
+const servicos = [...(dados.servicos || [])].sort((a, b) => a.ordem - b.ordem)
+const diferenciais = [...(dados.diferenciais || [])].sort((a, b) => a.ordem - b.ordem)
+const etapas = [...(dados.comoFunciona || [])].sort((a, b) => a.ordem - b.ordem)
+const portfolio = [...(dados.portfolio || [])].sort((a, b) => a.ordem - b.ordem)
+const faq = [...(dados.faq || [])].sort((a, b) => a.ordem - b.ordem)
+const paginaUrl = `${urlDoSite()}/`
+---
+
+<Base
+  titulo={titulo}
+  descricao={descricao}
+  dados={dados}
+  whatsapp={whatsapp}
+  canonicalPath="/"
+  dadosEstruturados={[dadosNegocioJsonLd(dados, paginaUrl), faqJsonLd(faq)]}
+>
+  <section class="hero">
+    <div class="wrap hero__grade">
+      <div>
+        <p class="olho">Brasília–DF</p>
+        <h1>Agência de Marketing Digital &amp; Criação de Sites em Brasília–DF</h1>
+        <p class="hero__texto">
+          A Catiteo cria sites personalizados, identidade visual e campanhas de marketing digital para empresas
+          que querem ser encontradas, transmitir confiança e conversar com o cliente certo.
+        </p>
+        <div class="hero__acoes">
+          <a class="btn btn--primario" href={whatsapp} target="_blank" rel="noopener noreferrer">
+            Falar no WhatsApp
+          </a>
+          <a class="btn btn--linha" href="#portfolio">Ver portfólio</a>
+          <a class="btn btn--linha" href="#servicos">Ver serviços</a>
+        </div>
+      </div>
+      <aside class="hero__painel" aria-hidden="true">
+        <p>Juntos brilhamos mais forte!</p>
+        <ul>
+          <li>Sites sob medida</li>
+          <li>Marca e design</li>
+          <li>SEO, mídia e redes</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="secao" id="servicos">
+    <div class="wrap">
+      <p class="olho">Serviços</p>
+      <h2>O que a Catiteo faz pela sua empresa</h2>
+      <p class="secao__intro">
+        Quatro frentes que se complementam: presença digital, visual, marca e divulgação.
+      </p>
+      <div class="grade-2">
+        {
+          servicos.map((item, indice) => (
+            <article class="cartao">
+              <span class="cartao__num">{String(indice + 1).padStart(2, '0')}</span>
+              <h3>{item.titulo}</h3>
+              <p>{item.texto}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="secao secao--alt" id="sobre">
+    <div class="wrap">
+      <p class="olho">Sobre</p>
+      <h2>{dados.sobre?.titulo || 'Sobre a Agência Catiteo'}</h2>
+      <p class="secao__intro">{dados.sobre?.resumo}</p>
+      <p class="sobre__corpo">{dados.sobre?.corpo}</p>
+      <div class="grade-2">
+        {
+          diferenciais.map((item) => (
+            <article class="cartao cartao--limpo">
+              <h3>{item.titulo}</h3>
+              <p>{item.texto}</p>
+            </article>
+          ))
+        }
+      </div>
+      <h3 class="subtitulo">Como trabalhamos</h3>
+      <ol class="passos">
+        {
+          etapas.map((item, indice) => (
+            <li>
+              <span>{String(indice + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{item.titulo}</h3>
+                <p>{item.texto}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao" id="portfolio">
+    <div class="wrap">
+      <p class="olho">Portfólio</p>
+      <h2>Sites no ar, feitos pela Catiteo</h2>
+      <p class="secao__intro">Projetos institucionais publicados e em uso pelos clientes.</p>
+      <div class="grade-2">
+        {
+          portfolio.map((item) => (
+            <a class="obra" href={item.url} target="_blank" rel="noopener noreferrer">
+              <img src={item.imagem} alt={item.alt} width="1280" height="800" loading="lazy" />
+              <div class="obra__meta">
+                <p>{item.categoria}</p>
+                <h3>{item.nome}</h3>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="secao secao--alt" id="faq">
+    <div class="wrap wrap--estreito">
+      <p class="olho">FAQ</p>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq">
+        {
+          faq.map((item) => (
+            <details>
+              <summary>{item.pergunta}</summary>
+              <p>{item.resposta}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="secao contato" id="contato">
+    <div class="wrap contato__caixa">
+      <p class="olho">Contato</p>
+      <h2>Vamos conversar sobre o seu projeto</h2>
+      <p>
+        Conte o que a sua empresa precisa. Respondemos no WhatsApp em horário comercial e montamos o próximo
+        passo com clareza.
+      </p>
+      <div class="hero__acoes">
+        <a class="btn btn--primario" href={whatsapp} target="_blank" rel="noopener noreferrer">
+          Chamar no WhatsApp (61) 3263-0434
+        </a>
+        <a class="btn btn--linha" href="mailto:contato@catiteo.com">contato@catiteo.com</a>
+      </div>
+    </div>
+  </section>
+</Base>
