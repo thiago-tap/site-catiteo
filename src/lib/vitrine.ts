@@ -181,10 +181,16 @@ function numeroWhatsapp(dados: Vitrine): string {
 }
 
 function servicosDoPainel(dados: Vitrine): Vitrine['servicos'] {
-  if (dados.servicos?.length) return dados.servicos
+  const servicos = dados.servicos?.filter(
+    (item) => item.titulo?.trim() && !ehSementeDeFotografia(`${item.titulo} ${item.texto || ''}`),
+  )
+  if (servicos?.length) return servicos
   const pacotes =
-    dados.pacotes?.filter((item) => item.nome?.trim() && !ehSementeDeFotografia(`${item.nome} ${item.descricao || ''} ${item.resumo || ''}`)) ??
-    []
+    dados.pacotes?.filter(
+      (item) =>
+        item.nome?.trim() &&
+        !ehSementeDeFotografia(`${item.nome} ${item.descricao || ''} ${item.resumo || ''} ${item.chamada || ''}`),
+    ) ?? []
   if (pacotes.length >= 4) {
     return pacotes.slice(0, 4).map((item, indice) => ({
       id: item.id,
