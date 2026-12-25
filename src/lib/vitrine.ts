@@ -216,16 +216,18 @@ function listaSemFotografia(lista: Array<{ titulo?: string; texto?: string; perg
 
 function faqLimpo(dados: Vitrine): Vitrine['faq'] {
   const lista = listaSemFotografia(dados.faq) ? dados.faq : fallback.faq
+  const numeros = [dados.contato?.whatsapp?.numero || '', dados.contato?.whatsapp?.exibicao || '']
   return lista?.map((item) => {
+    const respostaLimpa = semTelefoneExplicito(
+      String(item.resposta || '').replace(/\(61\)\s*99999-9999/g, 'o botão de WhatsApp do site'),
+      numeros,
+    )
     const contato = /como falo com a ag[eê]ncia catiteo/i.test(item.pergunta)
     const respostaFallback = fallback.faq?.find((faq) => faq.id === 'contato')?.resposta
     return {
       ...item,
-      resposta: contato && respostaFallback
-        ? respostaFallback
-        : semTelefoneExplicito(
-            String(item.resposta || '').replace(/\(61\)\s*99999-9999/g, 'o botão de WhatsApp do site'),
-          ),
+      pergunta: semTelefoneExplicito(String(item.pergunta || ''), numeros),
+      resposta: respostaLimpa || (contato ? respostaFallback || '' : ''),
     }
   })
 }
@@ -249,8 +251,10 @@ export function mesclarComFallback(dados: Vitrine): Vitrine {
         textoDoPainel(dados.identidade?.especialidade) || fallback.identidade?.especialidade,
       frase: textoDoPainel(dados.identidade?.frase) || fallback.identidade?.frase,
       descricao:
-        semTelefoneExplicito(textoDoPainel(dados.identidade?.descricao) || '') ||
-        fallback.identidade?.descricao,
+        semTelefoneExplicito(textoDoPainel(dados.identidade?.descricao) || '', [
+          dados.contato?.whatsapp?.numero || '',
+          dados.contato?.whatsapp?.exibicao || '',
+        ]) || fallback.identidade?.descricao,
       tituloSeo: textoDoPainel(dados.identidade?.tituloSeo) || fallback.identidade?.tituloSeo,
       cidade: textoDoPainel(dados.identidade?.cidade) || fallback.identidade?.cidade,
       uf: textoDoPainel(dados.identidade?.uf) || fallback.identidade?.uf,

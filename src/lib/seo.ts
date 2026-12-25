@@ -50,8 +50,8 @@ export function absoluto(caminho: string, base = urlDoSite()): string {
   return `${base}${path}`
 }
 
-export function truncarMeta(texto: string, max = 155): string {
-  const limpo = semTelefoneExplicito(texto).replace(/\s+/g, ' ').trim()
+export function truncarMeta(texto: string, max = 155, numeros: string[] = []): string {
+  const limpo = semTelefoneExplicito(texto, numeros).replace(/\s+/g, ' ').trim()
   if (limpo.length <= max) return limpo
   return `${limpo.slice(0, max - 1).trimEnd()}…`
 }
@@ -73,7 +73,9 @@ export function imagemSocial(dados: Vitrine): string {
 
 export function dadosNegocioJsonLd(dados: Vitrine, paginaUrl: string) {
   const nome = marcaDoSite(dados)
-  const descricao = semTelefoneExplicito(dados.identidade?.descricao?.trim() || DESCRICAO_SEO_PADRAO)
+  const descricao = semTelefoneExplicito(dados.identidade?.descricao?.trim() || DESCRICAO_SEO_PADRAO, [
+    dados.contato?.whatsapp?.numero || '',
+  ])
   const telefone = telefoneE164(dados.contato?.whatsapp?.numero)
   const email = dados.contato?.email?.trim() || EMAIL_PADRAO
   const instagram = dados.contato?.instagram?.url?.trim() || INSTAGRAM_URL
