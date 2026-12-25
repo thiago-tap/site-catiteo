@@ -33,7 +33,10 @@ const {
   dadosEstruturados = [],
 } = Astro.props
 const marca = marcaDoSite(dados)
-const desc = truncarMeta(descricao || dados.identidade?.descricao || titulo)
+const desc = truncarMeta(descricao || dados.identidade?.descricao || titulo, 155, [
+  dados.contato?.whatsapp?.numero || '',
+  dados.contato?.whatsapp?.exibicao || '',
+])
 const tituloCompleto = titulo.includes(marca) ? titulo : `${titulo} | ${marca}`
 const canonical = absoluto(canonicalPath)
 const ogImagem = imagemSocial(dados)
