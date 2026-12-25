@@ -2,7 +2,7 @@ import { AsyncLocalStorage } from 'node:async_hooks'
 import type { Vitrine } from './vitrine'
 import { marcaDoSite, urlMidiaVitrine } from './vitrine'
 import { telefoneE164 } from './telefone'
-import { CNPJ, EMAIL_PADRAO, FACEBOOK_URL } from '../data/fallback'
+import { EMAIL_PADRAO, FACEBOOK_URL } from '../data/fallback'
 
 /** Fallback público enquanto o DNS de catiteo.com ainda não virou. */
 export const SITE_PUBLICO_PADRAO = 'https://catiteo.estudiosites.com.br'
@@ -87,7 +87,6 @@ export function dadosNegocioJsonLd(dados: Vitrine, paginaUrl: string) {
     url: urlDoSite(),
     logo: absoluto('/logo-escuro.png'),
     image: imagemSocial(dados),
-    taxID: dados.contato?.cnpj || CNPJ,
     ...(telefone && { telephone: telefone }),
     email,
     priceRange: '$$',

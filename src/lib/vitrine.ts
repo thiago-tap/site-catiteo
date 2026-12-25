@@ -276,6 +276,7 @@ export function mesclarComFallback(dados: Vitrine): Vitrine {
         url: urlHttps(dados.contato?.facebook?.url) || fallback.contato?.facebook?.url,
         rotulo: fallback.contato?.facebook?.rotulo,
       },
+      cnpj: undefined,
     },
     analytics: analyticsMesclado(dados),
   }

@@ -5,8 +5,6 @@ export const WHATSAPP_EXIBICAO = '(61) 3263-0434'
 export const EMAIL_PADRAO = 'contato@catiteo.com'
 export const FACEBOOK_URL = 'https://www.facebook.com/catiteo.oficial'
 export const GA4_PADRAO = 'G-7JKLFFEC81'
-export const CNPJ = '16.693.134/0001-75'
-
 export const fallback: Vitrine = {
   tenant: {
     slug: 'catiteo',
@@ -32,7 +30,7 @@ export const fallback: Vitrine = {
     frase: 'Presença digital clara, profissional e pronta para gerar conversa.',
   },
   sobre: {
-    titulo: 'Sobre a Agência Catiteo',
+    titulo: 'Sobre a Catiteo',
     subtitulo: 'Brasília–DF',
     resumo:
       'Agência de Brasília, com trabalho próximo e entrega feita por quem desenha e publica o projeto.',
@@ -214,6 +212,5 @@ export const fallback: Vitrine = {
       uf: 'DF',
     },
     horario: 'SEG–SEX 08:00–19:00',
-    cnpj: CNPJ,
   },
 }

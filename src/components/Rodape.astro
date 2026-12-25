@@ -1,5 +1,5 @@
 ---
-import { CNPJ, EMAIL_PADRAO, FACEBOOK_URL, WHATSAPP_EXIBICAO } from '../data/fallback'
+import { EMAIL_PADRAO, FACEBOOK_URL } from '../data/fallback'
 import type { Vitrine } from '../lib/vitrine'
 
 type Props = {
@@ -9,7 +9,6 @@ type Props = {
 
 const { dados, whatsapp } = Astro.props
 const email = dados.contato?.email || EMAIL_PADRAO
-const telefone = dados.contato?.whatsapp?.exibicao || WHATSAPP_EXIBICAO
 const facebookBruto = dados.contato?.facebook?.url || FACEBOOK_URL
 let facebook = FACEBOOK_URL
 try {
@@ -19,7 +18,6 @@ try {
   facebook = FACEBOOK_URL
 }
 const horario = dados.contato?.horario || 'SEG–SEX 08:00–19:00'
-const cnpj = dados.contato?.cnpj || CNPJ
 const ano = new Date().getFullYear()
 ---
 
@@ -32,10 +30,9 @@ const ano = new Date().getFullYear()
     <div>
       <h2>Contato</h2>
       <p>Agência Catiteo<br />Brasília – DF</p>
-      <p>CNPJ {cnpj}</p>
       <p>{horario}</p>
       <p><a href={`mailto:${email}`}>{email}</a></p>
-      <p><a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {telefone}</a></p>
+      <p><a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
     </div>
     <div>
       <h2>Links</h2>

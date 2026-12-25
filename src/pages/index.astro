@@ -60,10 +60,10 @@ const destaques = portfolio.slice(0, 2)
       <p class="secao__intro">
         Site, marca e divulgação no mesmo escritório. Cada frente tem um entregável claro.
       </p>
-      <div class="indice">
+      <div class="grade-cards">
         {
           servicos.map((item) => (
-            <article class="indice__item">
+            <article class="card">
               <h3>{item.titulo}</h3>
               <p>{item.texto}</p>
             </article>
@@ -74,23 +74,19 @@ const destaques = portfolio.slice(0, 2)
   </section>
 
   <section class="secao secao--sobre" id="sobre">
-    <div class="wrap sobre">
-      <div>
-        <h2>{dados.sobre?.titulo || 'Sobre a Agência Catiteo'}</h2>
-        <p class="secao__intro">{dados.sobre?.resumo}</p>
-      </div>
-      <div>
-        <p class="sobre__corpo">{dados.sobre?.corpo}</p>
-        <dl class="sobre__lista">
-          {
-            diferenciais.map((item) => (
-              <div>
-                <dt>{item.titulo}</dt>
-                <dd>{item.texto}</dd>
-              </div>
-            ))
-          }
-        </dl>
+    <div class="wrap">
+      <h2>Sobre a Catiteo</h2>
+      <p class="sobre__apresentacao">{dados.sobre?.resumo}</p>
+      <p class="sobre__apresentacao">{dados.sobre?.corpo}</p>
+      <div class="grade-cards">
+        {
+          diferenciais.map((item) => (
+            <article class="card">
+              <h3>{item.titulo}</h3>
+              <p>{item.texto}</p>
+            </article>
+          ))
+        }
       </div>
     </div>
     <div class="wrap">
