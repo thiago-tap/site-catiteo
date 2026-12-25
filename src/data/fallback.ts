@@ -3,7 +3,7 @@ import type { Vitrine } from '../lib/vitrine'
 export const WHATSAPP_PADRAO = '556132630434'
 export const WHATSAPP_EXIBICAO = '(61) 3263-0434'
 export const EMAIL_PADRAO = 'contato@catiteo.com'
-export const FACEBOOK_URL = 'https://www.facebook.com/catiteo.oficial'
+export const INSTAGRAM_URL = 'https://www.instagram.com/catiteo.oficial/'
 export const GA4_PADRAO = 'G-7JKLFFEC81'
 export const fallback: Vitrine = {
   tenant: {
@@ -160,6 +160,33 @@ export const fallback: Vitrine = {
       alt: 'Página inicial do portal do Pastor João Marcos',
       ordem: 4,
     },
+    {
+      id: 'mikael',
+      nome: 'Mikael Vt',
+      categoria: 'Fotografia',
+      url: 'https://mikaelfotografo.com.br/',
+      imagem: '/portfolio/mikael-vt.webp',
+      alt: 'Página inicial do site de fotografia do Mikael Vt',
+      ordem: 5,
+    },
+    {
+      id: 'mayck',
+      nome: 'Mayck Filmes',
+      categoria: 'Vídeo e Filmmaking',
+      url: 'https://maicon-jose.estudiosites.com.br/',
+      imagem: '/portfolio/mayck-filmes.webp',
+      alt: 'Página inicial do site da Mayck Filmes',
+      ordem: 6,
+    },
+    {
+      id: 'raquel',
+      nome: 'Raquel Moreira Teixeira',
+      categoria: 'Advocacia',
+      url: 'https://raquelmteixeira.adv.br/',
+      imagem: '/portfolio/raquel-moreira-teixeira.webp',
+      alt: 'Página inicial do site da Raquel Moreira Teixeira',
+      ordem: 7,
+    },
   ],
   faq: [
     {
@@ -205,7 +232,7 @@ export const fallback: Vitrine = {
       mensagem: 'Olá! Vi o site da Agência Catiteo e gostaria de conversar sobre um projeto.',
     },
     email: EMAIL_PADRAO,
-    facebook: { url: FACEBOOK_URL, rotulo: 'Facebook' },
+    instagram: { url: INSTAGRAM_URL, usuario: 'catiteo.oficial' },
     endereco: {
       linha: 'Brasília – DF',
       cidade: 'Brasília',

@@ -140,6 +140,12 @@ function textoDoPainel(valor: unknown): string | undefined {
   return texto
 }
 
+function urlInstagram(usuario: unknown): string | undefined {
+  const texto = textoDoPainel(usuario)?.replace(/^@/, '')
+  if (!texto || !/^[A-Za-z0-9._]+$/.test(texto)) return undefined
+  return `https://www.instagram.com/${texto}/`
+}
+
 function urlHttps(valor: unknown): string | undefined {
   const texto = textoDoPainel(valor)
   if (!texto) return undefined
@@ -272,9 +278,12 @@ export function mesclarComFallback(dados: Vitrine): Vitrine {
           textoDoPainel(dados.contato?.whatsapp?.mensagem) || fallback.contato?.whatsapp?.mensagem,
       },
       email: textoDoPainel(dados.contato?.email) || fallback.contato?.email,
-      facebook: {
-        url: urlHttps(dados.contato?.facebook?.url) || fallback.contato?.facebook?.url,
-        rotulo: fallback.contato?.facebook?.rotulo,
+      instagram: {
+        url:
+          urlHttps(dados.contato?.instagram?.url) ||
+          urlInstagram(dados.contato?.instagram?.usuario) ||
+          fallback.contato?.instagram?.url,
+        usuario: textoDoPainel(dados.contato?.instagram?.usuario) || fallback.contato?.instagram?.usuario,
       },
       cnpj: undefined,
     },
