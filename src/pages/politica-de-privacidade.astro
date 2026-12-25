@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro'
+import { buscarVitrine, linkWhatsapp } from '../lib/vitrine'
+
+const dados = await buscarVitrine()
+const whatsapp = linkWhatsapp(dados)
+---
+
+<Base
+  titulo="Política de Privacidade"
+  descricao="Como a Agência Catiteo coleta, usa e protege dados pessoais, em conformidade com a LGPD."
+  dados={dados}
+  whatsapp={whatsapp}
+  canonicalPath="/politica-de-privacidade/"
+>
+  <article class="legal wrap wrap--estreito">
+    <p class="olho">LGPD</p>
+    <h1>Política de Privacidade</h1>
+    <p>
+      Na Catiteo, privacidade e segurança são prioridades. Esta Política de Privacidade estabelece como é feita
+      a coleta, o uso e a transferência de informações de clientes ou outras pessoas que acessam ou usam nosso
+      site.
+    </p>
+    <p>
+      Ao utilizar nossos serviços, você entende que coletaremos e usaremos suas informações pessoais nas formas
+      descritas nesta Política, sob as normas de Proteção de Dados (LGPD, Lei Federal 13.709/2018), das
+      disposições da Lei Federal 8.078/1990 e das demais normas do ordenamento jurídico brasileiro aplicáveis.
+    </p>
+    <p>
+      A Catiteo, inscrita no CNPJ sob o nº 16.693.134/0001-75, no papel de Controladora de Dados, obriga-se ao
+      disposto nesta Política de Privacidade.
+    </p>
+
+    <h2>1. Quais dados coletamos sobre você e para qual finalidade?</h2>
+    <p>Nosso site coleta e utiliza alguns dados pessoais para viabilizar o atendimento e aprimorar a experiência de uso.</p>
+    <h3>1.1. Dados pessoais fornecidos pelo titular</h3>
+    <ul>
+      <li>Nome;</li>
+      <li>Endereço de e-mail;</li>
+      <li>Número de telefone;</li>
+      <li>Mensagem e informações enviadas no contato.</li>
+    </ul>
+    <h3>1.2. Dados pessoais coletados automaticamente</h3>
+    <ul>
+      <li>Endereço IP;</li>
+      <li>Dados de navegação e dispositivo;</li>
+      <li>Registros de acesso, quando exigidos por lei.</li>
+    </ul>
+    <h3>1.3. Finalidades</h3>
+    <ul>
+      <li>Responder solicitações de orçamento e contato;</li>
+      <li>Prestar os serviços contratados de criação de sites, design e marketing digital;</li>
+      <li>Enviar comunicações relacionadas ao atendimento, quando houver interesse ou consentimento;</li>
+      <li>Garantir a segurança do site;</li>
+      <li>Cumprir determinação legal de armazenamento de registros de acesso;</li>
+      <li>Personalizar a experiência de navegação, inclusive com cookies, quando autorizado.</li>
+    </ul>
+
+    <h2>2. Como coletamos os seus dados?</h2>
+    <p>A coleta ocorre quando você fala conosco pelo WhatsApp, envia um e-mail, preenche um contato ou navega no site.</p>
+    <h3>2.1. Consentimento</h3>
+    <p>
+      O consentimento é a manifestação livre, informada e inequívoca pela qual você autoriza a Catiteo a tratar
+      seus dados para finalidades específicas. A qualquer tempo e sem custo, você poderá revogar esse
+      consentimento. A revogação pode impedir alguma funcionalidade que dependa daqueles dados; nesse caso,
+      avisaremos previamente.
+    </p>
+
+    <h2>3. Quais são os seus direitos?</h2>
+    <p>A Catiteo assegura os direitos do artigo 18 da LGPD. Você pode, de forma gratuita e a qualquer tempo:</p>
+    <ul>
+      <li>Confirmar a existência de tratamento;</li>
+      <li>Acessar seus dados;</li>
+      <li>Corrigir dados incompletos, inexatos ou desatualizados;</li>
+      <li>Solicitar anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade;</li>
+      <li>Solicitar a portabilidade;</li>
+      <li>Eliminar dados tratados com consentimento, salvo hipóteses legais;</li>
+      <li>Revogar o consentimento;</li>
+      <li>Informar-se sobre a possibilidade de não consentir e as consequências da negativa.</li>
+    </ul>
+
+    <h2>4. Como exercer seus direitos de titular?</h2>
+    <p>
+      Entre em contato pelo e-mail <a href="mailto:suporte@catiteo.com">suporte@catiteo.com</a> ou
+      <a href="mailto:contato@catiteo.com">contato@catiteo.com</a>. Podemos solicitar comprovação de identidade
+      para proteger os seus dados.
+    </p>
+
+    <h2>5. Como e por quanto tempo seus dados serão armazenados?</h2>
+    <p>
+      Os dados serão usados e armazenados pelo tempo necessário à prestação do serviço ou ao cumprimento das
+      finalidades desta Política. Em regra, permanecem enquanto durar a relação com a Catiteo. Depois disso,
+      serão excluídos ou anonimizados, ressalvadas as hipóteses do artigo 16 da LGPD.
+    </p>
+
+    <h2>6. O que fazemos para manter seus dados seguros?</h2>
+    <p>
+      Adotamos medidas técnicas e administrativas compatíveis com a natureza dos dados, o contexto do
+      tratamento e os riscos envolvidos. O acesso é restrito a pessoas autorizadas, com compromisso de
+      confidencialidade. Nenhum ambiente virtual é isento de risco; em incidente relevante, comunicaremos os
+      titulares e a Autoridade Nacional de Proteção de Dados, conforme a LGPD.
+    </p>
+
+    <h2>7. Com quem seus dados podem ser compartilhados?</h2>
+    <p>
+      A Catiteo não compartilha dados pessoais com terceiros não autorizados. Quando necessário para medição de
+      audiência e divulgação, dados de navegação podem ser tratados por parceiros como a Meta Platforms
+      (Facebook), inscrita no Brasil como Facebook Serviços Online do Brasil Ltda., CNPJ 13.347.016/0001-17,
+      e pelo Google, no uso do Google Analytics, sempre na medida do necessário e conforme as políticas desses
+      provedores:
+    </p>
+    <ul>
+      <li><a href="https://www.facebook.com/policy.php" target="_blank" rel="noopener noreferrer">Política de Privacidade da Meta</a></li>
+      <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a></li>
+    </ul>
+    <p>Também poderemos compartilhar dados por determinação legal, em reorganização societária ou para defesa de direitos da Catiteo.</p>
+    <h3>7.1. Transferência internacional</h3>
+    <p>
+      Alguns provedores podem tratar dados fora do Brasil. Nesses casos, a Catiteo adota padrões de segurança
+      compatíveis com a LGPD e com a legislação brasileira de proteção de dados.
+    </p>
+
+    <h2>8. Cookies ou dados de navegação</h2>
+    <p>
+      Cookies são arquivos de texto armazenados no seu dispositivo. Usamos cookies necessários ao funcionamento
+      do site e, com o seu consentimento, cookies de análise. Você pode alterar as permissões no navegador. A
+      recusa de alguns cookies pode limitar recursos de medição.
+    </p>
+    <p>
+      Detalhes estão na <a href="/politica-de-cookies/">Política de Cookies</a>.
+    </p>
+
+    <h2>9. Alteração desta Política</h2>
+    <p>
+      Esta versão foi atualizada para refletir o site institucional da Agência Catiteo. Podemos modificar o
+      texto a qualquer tempo. As alterações entram em vigor com a publicação nesta página.
+    </p>
+
+    <h2>10. Responsabilidade</h2>
+    <p>
+      A Catiteo observa os artigos 42 a 45 da LGPD e busca condições técnicas e organizacionais aptas a
+      proteger o tratamento de dados. Não nos responsabilizamos por negligência do próprio titular, por ações
+      ilícitas de terceiros sem culpa da Catiteo, nem por informações falsas inseridas pelo usuário.
+    </p>
+
+    <h2>11. Encarregado e contato</h2>
+    <p>
+      Agência Catiteo — Brasília–DF<br />
+      CNPJ 16.693.134/0001-75<br />
+      E-mail: <a href="mailto:suporte@catiteo.com">suporte@catiteo.com</a> ·
+      <a href="mailto:contato@catiteo.com">contato@catiteo.com</a><br />
+      WhatsApp: (61) 3263-0434
+    </p>
+  </article>
+</Base>

@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro'
+import { buscarVitrine, linkWhatsapp } from '../lib/vitrine'
+
+const dados = await buscarVitrine()
+const whatsapp = linkWhatsapp(dados)
+---
+
+<Base
+  titulo="Política de Cookies"
+  descricao="Como a Agência Catiteo usa cookies necessários e de análise no site catiteo.com."
+  dados={dados}
+  whatsapp={whatsapp}
+  canonicalPath="/politica-de-cookies/"
+>
+  <article class="legal wrap wrap--estreito">
+    <p class="olho">Cookies</p>
+    <h1>Política de Cookies</h1>
+    <p>
+      Usamos cookies para o site funcionar e, com o seu consentimento, para entender a navegação. Ao aceitar
+      os cookies de análise no aviso do site, você autoriza essa medição. Os cookies necessários não dependem
+      desse aceite.
+    </p>
+
+    <h2>1. O que são cookies?</h2>
+    <p>
+      Cookies são arquivos salvos no computador, tablet ou telefone quando você visita um site. Alguns são
+      necessários para segurança, rede e acessibilidade. Outros ajudam a lembrar preferências, como a escolha
+      feita no aviso de cookies.
+    </p>
+    <p>
+      Você pode desabilitá-los nas configurações do navegador. Isso pode afetar o funcionamento de alguns
+      recursos. Consulte a ajuda do Chrome, Firefox, Safari, Edge ou Opera para gerenciar cookies.
+    </p>
+
+    <h2>2. Cookies primários</h2>
+    <p>São gravados pelo próprio site da Catiteo.</p>
+    <h3>2.1. Temporários</h3>
+    <p>Cookies de sessão, encerrados quando você fecha o navegador. Ajudam no funcionamento e na segurança da visita.</p>
+    <h3>2.2. Persistentes</h3>
+    <p>
+      Permanecem até a data de expiração ou até você apagá-los. Usamos esse tipo para lembrar se você aceitou
+      ou recusou os cookies de análise.
+    </p>
+
+    <h2>3. Cookies de terceiros</h2>
+    <p>
+      Podem ser gravados por serviços de análise, como o Google Analytics, somente depois do consentimento.
+      Também podem existir cookies associados a ferramentas da Meta/Facebook quando houver medição de
+      campanhas.
+    </p>
+    <h3>3.1. Temporários</h3>
+    <p>Coletam informações de uso da sessão, como páginas visitadas, para estatística agregada.</p>
+    <h3>3.2. Persistentes</h3>
+    <p>
+      Ajudam a reconhecer visitas recorrentes para análise. O objetivo é melhorar o site, sem usar esses dados
+      para constranger o titular.
+    </p>
+
+    <h2>4. Como alterar sua escolha</h2>
+    <p>
+      Use o botão “Preferências de cookies” no rodapé para reabrir o aviso. Você também pode apagar cookies
+      diretamente no navegador. Dúvidas:
+      <a href="mailto:contato@catiteo.com">contato@catiteo.com</a> ou
+      <a href="/politica-de-privacidade/">Política de Privacidade</a>.
+    </p>
+  </article>
+</Base>

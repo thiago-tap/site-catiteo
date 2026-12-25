@@ -1,0 +1,96 @@
+---
+import '@fontsource/rubik/latin-500.css'
+import '@fontsource/rubik/latin-600.css'
+import '@fontsource/rubik/latin-700.css'
+import '@fontsource/montserrat/latin-400.css'
+import '@fontsource/montserrat/latin-500.css'
+import '@fontsource/montserrat/latin-600.css'
+import '../styles/global.css'
+import Consentimento from '../components/Consentimento.astro'
+import Nav from '../components/Nav.astro'
+import Rodape from '../components/Rodape.astro'
+import TagsGoogle from '../components/TagsGoogle.astro'
+import WhatsAppFlutuante from '../components/WhatsAppFlutuante.astro'
+import { absoluto, imagemSocial, truncarMeta, urlDoSite } from '../lib/seo'
+import type { Vitrine } from '../lib/vitrine'
+import { marcaDoSite } from '../lib/vitrine'
+
+type Props = {
+  titulo: string
+  descricao?: string
+  dados: Vitrine
+  whatsapp: string
+  canonicalPath?: string
+  dadosEstruturados?: Array<Record<string, unknown> | null | undefined>
+}
+
+const {
+  titulo,
+  descricao,
+  dados,
+  whatsapp,
+  canonicalPath = '/',
+  dadosEstruturados = [],
+} = Astro.props
+const marca = marcaDoSite(dados)
+const desc = truncarMeta(descricao || dados.identidade?.descricao || titulo)
+const tituloCompleto = titulo.includes(marca) ? titulo : `${titulo} | ${marca}`
+const canonical = absoluto(canonicalPath)
+const ogImagem = imagemSocial(dados)
+const gaId = dados.analytics?.gaId?.trim() || ''
+const gtmId = dados.analytics?.gtmId?.trim() || ''
+const jsons = dadosEstruturados.filter(Boolean) as Record<string, unknown>[]
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-site-verification" content="hZ6zCFUfq-qkhZcVcYFf40vktt0ao2fchPp9rJtm-wg" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={desc} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <meta name="theme-color" content="#09161C" />
+    <meta name="author" content={marca} />
+    <meta name="geo.region" content="BR-DF" />
+    <meta name="geo.placename" content="Brasília" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={marca} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImagem} />
+    <meta property="og:image:alt" content={marca} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={tituloCompleto} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={ogImagem} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <TagsGoogle onde="head" gaId={gaId} gtmId={gtmId} />
+    {
+      jsons.map((item) => (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify({ '@context': 'https://schema.org', ...item }).replace(/</g, '\\u003c')}
+        />
+      ))
+    }
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Nav whatsapp={whatsapp} />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Rodape dados={dados} whatsapp={whatsapp} />
+    <WhatsAppFlutuante whatsapp={whatsapp} />
+    <Consentimento gaId={gaId} gtmId={gtmId} />
+    <TagsGoogle onde="body" gaId={gaId} gtmId={gtmId} />
+  </body>
+</html>

@@ -1,0 +1,49 @@
+---
+type Props = {
+  whatsapp: string
+}
+
+const { whatsapp } = Astro.props
+---
+
+<header class="topo">
+  <div class="wrap topo__barra">
+    <a class="topo__marca" href="/" aria-label="Agência Catiteo — início">
+      <img src="/logo.webp" alt="Catiteo" width="220" height="55" />
+    </a>
+    <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu-principal" data-abrir-menu>
+      <span class="sr-only" data-menu-rotulo>Abrir menu</span>
+      <span></span><span></span>
+    </button>
+    <nav id="menu-principal" class="topo__nav" data-menu>
+      <a href="/#servicos">Serviços</a>
+      <a href="/#sobre">Sobre</a>
+      <a href="/#portfolio">Portfólio</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/#contato">Contato</a>
+      <a class="btn btn--primario topo__cta" href={whatsapp} target="_blank" rel="noopener noreferrer">
+        WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const botao = document.querySelector<HTMLButtonElement>('[data-abrir-menu]')
+  const menu = document.querySelector<HTMLElement>('[data-menu]')
+  botao?.addEventListener('click', () => {
+    const aberto = botao.getAttribute('aria-expanded') === 'true'
+    botao.setAttribute('aria-expanded', String(!aberto))
+    menu?.classList.toggle('topo__nav--aberto', !aberto)
+    const rotulo = botao.querySelector('[data-menu-rotulo]')
+    if (rotulo) rotulo.textContent = aberto ? 'Abrir menu' : 'Fechar menu'
+  })
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      botao?.setAttribute('aria-expanded', 'false')
+      menu.classList.remove('topo__nav--aberto')
+      const rotulo = botao?.querySelector('[data-menu-rotulo]')
+      if (rotulo) rotulo.textContent = 'Abrir menu'
+    })
+  })
+</script>
