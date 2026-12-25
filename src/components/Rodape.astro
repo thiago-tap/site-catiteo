@@ -1,5 +1,5 @@
 ---
-import { EMAIL_PADRAO, FACEBOOK_URL } from '../data/fallback'
+import { EMAIL_PADRAO, INSTAGRAM_URL } from '../data/fallback'
 import type { Vitrine } from '../lib/vitrine'
 
 type Props = {
@@ -9,13 +9,13 @@ type Props = {
 
 const { dados, whatsapp } = Astro.props
 const email = dados.contato?.email || EMAIL_PADRAO
-const facebookBruto = dados.contato?.facebook?.url || FACEBOOK_URL
-let facebook = FACEBOOK_URL
+const instagramBruto = dados.contato?.instagram?.url || INSTAGRAM_URL
+let instagram = INSTAGRAM_URL
 try {
-  const url = new URL(facebookBruto)
-  if (url.protocol === 'https:') facebook = url.toString()
+  const url = new URL(instagramBruto)
+  if (url.protocol === 'https:') instagram = url.toString()
 } catch {
-  facebook = FACEBOOK_URL
+  instagram = INSTAGRAM_URL
 }
 const horario = dados.contato?.horario || 'SEG–SEX 08:00–19:00'
 const ano = new Date().getFullYear()
@@ -36,7 +36,7 @@ const ano = new Date().getFullYear()
     </div>
     <div>
       <h2>Links</h2>
-      <p><a href={facebook} target="_blank" rel="noopener noreferrer">Facebook</a></p>
+      <p><a href={instagram} target="_blank" rel="noopener noreferrer">Instagram</a></p>
       <p><a href="/politica-de-privacidade/">Política de privacidade</a></p>
       <p><a href="/politica-de-cookies/">Política de cookies</a></p>
       <p><button type="button" class="rodape__cookies" data-reabrir-consentimento>Preferências de cookies</button></p>
