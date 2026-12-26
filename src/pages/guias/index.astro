@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro'
+import { breadcrumbJsonLd, faqJsonLd, SITE_CANONICO } from '../../lib/seo'
+import { buscarVitrine, linkWhatsapp } from '../../lib/vitrine'
+import { guias } from '../../data/guias'
+
+const dados = await buscarVitrine()
+const whatsapp = linkWhatsapp(dados)
+const gerais = guias.filter((guia) => guia.grupo === 'geral')
+const segmentos = guias.filter((guia) => guia.grupo === 'segmento')
+const faq = [
+  {
+    pergunta: 'Os guias substituem uma conversa com a Catiteo?',
+    resposta:
+      'Não. Eles explicam o que um site precisa resolver. O projeto em si começa pelo WhatsApp, com o escopo combinado antes da criação.',
+  },
+  {
+    pergunta: 'Por onde começar se eu ainda não tenho site?',
+    resposta:
+      'Pelo guia sobre site profissional e, se o seu caso for igreja, advocacia, fotografia ou organização social, pelo guia do segmento.',
+  },
+  {
+    pergunta: 'A Catiteo atende só empresas de Brasília?',
+    resposta:
+      'A agência é de Brasília–DF e atende também clientes de outras cidades do Brasil, com conversa direta pelo WhatsApp.',
+  },
+]
+const canonical = `${SITE_CANONICO}/guias/`
+---
+
+<Base
+  titulo="Guias para ter um site que gera conversa"
+  descricao="Guias práticos da Agência Catiteo sobre site profissional, marca, divulgação e páginas para igrejas, advocacia, fotografia e organizações sociais."
+  dados={dados}
+  whatsapp={whatsapp}
+  canonicalAbsoluto={canonical}
+  dadosEstruturados={[
+    breadcrumbJsonLd([
+      { nome: 'Início', caminho: '/' },
+      { nome: 'Guias', caminho: '/guias/' },
+    ]),
+    faqJsonLd(faq),
+  ]}
+>
+  <article class="guia wrap">
+    <p class="guia__trilha"><a href="/">Início</a> · Guias</p>
+    <h1>Guias para o site gerar conversa</h1>
+    <p class="guia__lead">
+      Textos curtos para decidir o que o site precisa fazer: passar credibilidade, ser encontrado e abrir o
+      WhatsApp. Sem formato de blog.
+    </p>
+
+    <h2>Guias gerais</h2>
+    <div class="grade-cards">
+      {
+        gerais.map((guia) => (
+          <a class="card guia__card" href={`/guias/${guia.slug}/`}>
+            <h3>{guia.titulo}</h3>
+            <p>{guia.resumo}</p>
+          </a>
+        ))
+      }
+    </div>
+
+    <h2>Guias por segmento</h2>
+    <div class="grade-cards">
+      {
+        segmentos.map((guia) => (
+          <a class="card guia__card" href={`/guias/${guia.slug}/`}>
+            <h3>{guia.titulo}</h3>
+            <p>{guia.resumo}</p>
+          </a>
+        ))
+      }
+    </div>
+
+    <section class="guia__faq">
+      <h2>Dúvidas sobre os guias</h2>
+      <div class="faq">
+        {
+          faq.map((item) => (
+            <details>
+              <summary>{item.pergunta}</summary>
+              <p>{item.resposta}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="guia__cta">
+      <h2>Quer um site com esse papel?</h2>
+      <p>Conte o que a empresa, a igreja ou o escritório precisa mostrar. A conversa segue no WhatsApp.</p>
+      <a class="btn btn--primario" href={whatsapp} target="_blank" rel="noopener noreferrer">
+        Falar no WhatsApp
+      </a>
+    </section>
+  </article>
+</Base>

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
-import { dadosNegocioJsonLd, faqJsonLd, tituloSeoDaVitrine, urlDoSite } from '../lib/seo'
+import { dadosNegocioJsonLd, dadosSiteJsonLd, faqJsonLd, tituloSeoDaVitrine, urlDoSite } from '../lib/seo'
 import { buscarVitrine, linkWhatsapp } from '../lib/vitrine'
 
 const dados = await buscarVitrine()
@@ -29,7 +29,7 @@ const destaques = ['raquel', 'mikael']
   dados={dados}
   whatsapp={whatsapp}
   canonicalPath="/"
-  dadosEstruturados={[dadosNegocioJsonLd(dados, paginaUrl), faqJsonLd(faq)]}
+  dadosEstruturados={[dadosNegocioJsonLd(dados, paginaUrl), dadosSiteJsonLd(), faqJsonLd(faq)]}
 >
   <section class="hero">
     <div class="wrap hero__grade">
@@ -44,11 +44,11 @@ const destaques = ['raquel', 'mikael']
           <a class="btn btn--texto" href="#portfolio">Ver projetos</a>
         </div>
       </div>
-      <div class="hero__vitrine" aria-hidden="true">
+      <div class="hero__vitrine">
         {
           destaques.map((item, indice) => (
             <figure class={indice === 0 ? 'hero__tela hero__tela--principal' : 'hero__tela hero__tela--apoio'}>
-              <img src={item.imagem} alt="" width="1280" height="800" />
+              <img src={item.imagem} alt={item.alt} width="1280" height="800" />
             </figure>
           ))
         }
