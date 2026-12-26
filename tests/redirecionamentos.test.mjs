@@ -46,8 +46,31 @@ test('redireciona sitemaps antigos para o sitemap atual', () => {
   }
 })
 
-test('não redireciona a seção de guias', () => {
-  for (const caminho of ['/guias', '/guias/', '/guias/site-para-igrejas/', '/guias/site-para-advogados']) {
+test('redireciona /guias para /solucoes', () => {
+  assert.deepEqual(destino('/guias'), { para: '/solucoes/', status: 301 })
+  assert.deepEqual(destino('/guias/'), { para: '/solucoes/', status: 301 })
+  assert.deepEqual(destino('/guias/site-para-igrejas'), {
+    para: '/solucoes/site-para-igrejas/',
+    status: 301,
+  })
+  assert.deepEqual(destino('/guias/site-para-advogados/'), {
+    para: '/solucoes/site-para-advogados/',
+    status: 301,
+  })
+  assert.deepEqual(destino('/guias/por-que-ter-um-site-profissional/'), {
+    para: '/solucoes/por-que-ter-um-site-profissional/',
+    status: 301,
+  })
+})
+
+test('não redireciona a seção de soluções', () => {
+  for (const caminho of [
+    '/solucoes',
+    '/solucoes/',
+    '/solucoes/site-para-igrejas/',
+    '/solucoes/site-para-advogados',
+    '/solucoes/por-que-ter-um-site-profissional/',
+  ]) {
     assert.equal(destino(caminho), null, caminho)
   }
 })

@@ -55,14 +55,25 @@ function semBarra(caminho: string): string {
   return caminho
 }
 
-function ehGuia(caminho: string): boolean {
-  return caminho === '/guias' || caminho.startsWith('/guias/')
+function ehSolucao(caminho: string): boolean {
+  return caminho === '/solucoes' || caminho.startsWith('/solucoes/')
+}
+
+function destinoDeGuiaAntigo(caminho: string): string | null {
+  if (caminho === '/guias') return '/solucoes/'
+  if (!caminho.startsWith('/guias/')) return null
+  const slug = caminho.slice('/guias/'.length).split('/')[0]
+  if (!slug) return '/solucoes/'
+  return `/solucoes/${slug}/`
 }
 
 /** 301 das URLs antigas. Hosts de revisão (estudiosites) permanecem no ar. */
 export function destinoDoCaminho(url: URL): { para: string; status: 301 } | null {
   const caminho = semBarra(url.pathname) || '/'
-  if (ehGuia(caminho)) return null
+  if (ehSolucao(caminho)) return null
+
+  const guiaAntigo = destinoDeGuiaAntigo(caminho)
+  if (guiaAntigo) return { para: guiaAntigo, status: 301 }
 
   if ((caminho === '/' || caminho === '') && url.searchParams.has('p')) {
     return { para: '/', status: 301 }

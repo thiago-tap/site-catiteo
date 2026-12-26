@@ -2,21 +2,21 @@
 import Base from '../../layouts/Base.astro'
 import { breadcrumbJsonLd, faqJsonLd, SITE_CANONICO } from '../../lib/seo'
 import { buscarVitrine, linkWhatsapp } from '../../lib/vitrine'
-import { guiaPorSlug, guias } from '../../data/guias'
+import { solucaoPorSlug, solucoes } from '../../data/solucoes'
 
 const slug = Astro.params.slug || ''
-const guia = guiaPorSlug(slug)
-if (!guia) {
+const solucao = solucaoPorSlug(slug)
+if (!solucao) {
   return Astro.rewrite('/404')
 }
 
-const pagina = guia
+const pagina = solucao
 const dados = await buscarVitrine()
 const whatsapp = linkWhatsapp(dados)
 const relacionados = pagina.relacionados
-  .map((item) => guias.find((candidato) => candidato.slug === item))
+  .map((item) => solucoes.find((candidato) => candidato.slug === item))
   .filter((item): item is NonNullable<typeof item> => Boolean(item))
-const canonical = `${SITE_CANONICO}/guias/${pagina.slug}/`
+const canonical = `${SITE_CANONICO}/solucoes/${pagina.slug}/`
 ---
 
 <Base
@@ -28,14 +28,14 @@ const canonical = `${SITE_CANONICO}/guias/${pagina.slug}/`
   dadosEstruturados={[
     breadcrumbJsonLd([
       { nome: 'Início', caminho: '/' },
-      { nome: 'Guias', caminho: '/guias/' },
-      { nome: pagina.titulo, caminho: `/guias/${pagina.slug}/` },
+      { nome: 'Soluções', caminho: '/solucoes/' },
+      { nome: pagina.titulo, caminho: `/solucoes/${pagina.slug}/` },
     ]),
     faqJsonLd(pagina.faq),
   ]}
 >
   <article class="guia wrap wrap--estreito">
-    <p class="guia__trilha"><a href="/">Início</a> · <a href="/guias/">Guias</a> · {pagina.titulo}</p>
+    <p class="guia__trilha"><a href="/">Início</a> · <a href="/solucoes/">Soluções</a> · {pagina.titulo}</p>
     <h1>{pagina.titulo}</h1>
     <p class="guia__lead">{pagina.resumo}</p>
 
@@ -88,11 +88,11 @@ const canonical = `${SITE_CANONICO}/guias/${pagina.slug}/`
     {
       relacionados.length > 0 && (
         <section>
-          <h2>Guias relacionados</h2>
+          <h2>Soluções relacionadas</h2>
           <ul class="guia__relacionados">
             {relacionados.map((item) => (
               <li>
-                <a href={`/guias/${item.slug}/`}>{item.titulo}</a>
+                <a href={`/solucoes/${item.slug}/`}>{item.titulo}</a>
               </li>
             ))}
           </ul>
