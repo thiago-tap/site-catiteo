@@ -508,6 +508,61 @@ p {
   color: var(--texto);
 }
 
+.guia {
+  padding: 3rem 0 4.2rem;
+}
+
+.guia h1,
+.guia h2,
+.guia h3 {
+  max-width: none;
+}
+
+.guia h2 {
+  margin-top: 2rem;
+  font-size: 1.45rem;
+}
+
+.guia__trilha,
+.guia__trilha a {
+  color: var(--suave);
+}
+
+.guia__lead {
+  max-width: 68ch;
+  font-size: 1.08rem;
+}
+
+.guia__card {
+  text-decoration: none;
+  color: inherit;
+}
+
+.guia__projetos,
+.guia__relacionados {
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+  color: var(--suave);
+}
+
+.guia__projetos li,
+.guia__relacionados li {
+  margin: 0.45rem 0;
+}
+
+.guia__projetos span {
+  display: block;
+}
+
+.guia__faq,
+.guia__cta {
+  margin-top: 2.2rem;
+}
+
+.guia__cta p {
+  max-width: 42rem;
+}
+
 .flutuante-wa {
   position: fixed;
   right: 1rem;

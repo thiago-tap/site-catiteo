@@ -48,6 +48,7 @@ const ativo = Boolean(gaId || gtmId)
       const CHAVE = 'catiteo-consentimento-analytics'
       const aviso = document.querySelector<HTMLElement>('[data-consentimento]')
       if (aviso) {
+        const banner = aviso
         window.dataLayer = window.dataLayer ?? []
         window.gtag =
           window.gtag ??
@@ -71,21 +72,21 @@ const ativo = Boolean(gaId || gtmId)
             }
           }
           if (valor === 'aceito') {
-            aviso.hidden = true
+            banner.hidden = true
             conceder()
           } else if (valor === 'recusado') {
             const jaCarregou = Boolean(window.__tagsGoogleCarregadas)
             window.__consentimentoCatiteo = 'recusado'
-            aviso.hidden = true
+            banner.hidden = true
             window.gtag!('consent', 'update', { analytics_storage: 'denied' })
             if (jaCarregou) location.reload()
           } else {
-            aviso.hidden = false
+            banner.hidden = false
             window.gtag!('consent', 'update', { analytics_storage: 'denied' })
           }
         }
 
-        aviso.querySelectorAll<HTMLButtonElement>('[data-consentir]').forEach((botao) => {
+        banner.querySelectorAll<HTMLButtonElement>('[data-consentir]').forEach((botao) => {
           botao.addEventListener('click', () => {
             const valor = botao.dataset.consentir
             if (valor === 'aceito' || valor === 'recusado') aplicar(valor, { persistir: true })
@@ -96,7 +97,7 @@ const ativo = Boolean(gaId || gtmId)
           el.addEventListener('click', (evento) => {
             evento.preventDefault()
             aplicar(null, { persistir: true })
-            aviso.querySelector<HTMLButtonElement>('[data-consentir]')?.focus()
+            banner.querySelector<HTMLButtonElement>('[data-consentir]')?.focus()
           })
         })
 

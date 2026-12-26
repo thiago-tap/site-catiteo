@@ -23,7 +23,6 @@ export default defineConfig({
   trailingSlash: 'ignore',
   adapter: cloudflare({
     imageService: 'passthrough',
-    platformProxy: { enabled: false },
   }),
   session: false,
   vite: {

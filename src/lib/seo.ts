@@ -1,12 +1,12 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import type { Vitrine } from './vitrine'
 import { marcaDoSite, urlMidiaVitrine } from './vitrine'
-import { telefoneE164 } from './telefone'
 import { EMAIL_PADRAO, INSTAGRAM_URL } from '../data/fallback'
 import { semTelefoneExplicito } from './texto'
 
 /** Fallback público enquanto o DNS de catiteo.com ainda não virou. */
 export const SITE_PUBLICO_PADRAO = 'https://catiteo.estudiosites.com.br'
+export const SITE_CANONICO = 'https://catiteo.com'
 
 const origemDaRequisicao = new AsyncLocalStorage<string>()
 
@@ -76,7 +76,6 @@ export function dadosNegocioJsonLd(dados: Vitrine, paginaUrl: string) {
   const descricao = semTelefoneExplicito(dados.identidade?.descricao?.trim() || DESCRICAO_SEO_PADRAO, [
     dados.contato?.whatsapp?.numero || '',
   ])
-  const telefone = telefoneE164(dados.contato?.whatsapp?.numero)
   const email = dados.contato?.email?.trim() || EMAIL_PADRAO
   const instagram = dados.contato?.instagram?.url?.trim() || INSTAGRAM_URL
 
@@ -90,7 +89,6 @@ export function dadosNegocioJsonLd(dados: Vitrine, paginaUrl: string) {
     url: urlDoSite(),
     logo: absoluto('/logo-escuro.png'),
     image: imagemSocial(dados),
-    ...(telefone && { telephone: telefone }),
     email,
     priceRange: '$$',
     sameAs: [instagram],
@@ -130,6 +128,29 @@ export function dadosNegocioJsonLd(dados: Vitrine, paginaUrl: string) {
   }
 
   return negocio
+}
+
+export function dadosSiteJsonLd() {
+  return {
+    '@type': 'WebSite',
+    '@id': `${SITE_CANONICO}/#website`,
+    name: 'Agência Catiteo',
+    url: `${SITE_CANONICO}/`,
+    inLanguage: 'pt-BR',
+    publisher: { '@id': `${urlDoSite()}/#negocio` },
+  }
+}
+
+export function breadcrumbJsonLd(itens: Array<{ nome: string; caminho: string }>) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: itens.map((item, indice) => ({
+      '@type': 'ListItem',
+      position: indice + 1,
+      name: item.nome,
+      item: `${SITE_CANONICO}${item.caminho}`,
+    })),
+  }
 }
 
 export function faqJsonLd(perguntas: Array<{ pergunta: string; resposta: string }>) {
