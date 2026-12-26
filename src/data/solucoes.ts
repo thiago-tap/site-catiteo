@@ -1,6 +1,6 @@
-export type FaqGuia = { pergunta: string; resposta: string }
+export type FaqSolucao = { pergunta: string; resposta: string }
 
-export type Guia = {
+export type Solucao = {
   slug: string
   titulo: string
   tituloSeo: string
@@ -10,12 +10,12 @@ export type Guia = {
   secoes: Array<{ titulo: string; paragrafos: string[] }>
   projetos: Array<{ nome: string; href: string; texto: string }>
   relacionados: string[]
-  faq: FaqGuia[]
+  faq: FaqSolucao[]
 }
 
-export const GUIAS_ATUALIZADOS_EM = '2026-12-26'
+export const SOLUCOES_ATUALIZADAS_EM = '2026-12-26'
 
-export const guias: Guia[] = [
+export const solucoes: Solucao[] = [
   {
     slug: 'por-que-ter-um-site-profissional',
     titulo: 'Por que ter um site profissional',
@@ -372,6 +372,6 @@ export const guias: Guia[] = [
   },
 ]
 
-export function guiaPorSlug(slug: string): Guia | undefined {
-  return guias.find((guia) => guia.slug === slug)
+export function solucaoPorSlug(slug: string): Solucao | undefined {
+  return solucoes.find((solucao) => solucao.slug === slug)
 }
