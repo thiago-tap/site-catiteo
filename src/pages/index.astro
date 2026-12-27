@@ -38,7 +38,7 @@ const destaques = ['raquel', 'mikael']
         <h1>{heroTitulo}</h1>
         <p class="hero__texto">{heroTexto}</p>
         <div class="hero__acoes">
-          <a class="btn btn--primario" href={whatsapp} target="_blank" rel="noopener noreferrer">
+          <a class="btn btn--primario" href={whatsapp} target="_blank" rel="noopener noreferrer" data-ga-wa="hero">
             Falar no WhatsApp
           </a>
           <a class="btn btn--texto" href="#portfolio">Ver projetos</a>
@@ -48,7 +48,13 @@ const destaques = ['raquel', 'mikael']
         {
           destaques.map((item, indice) => (
             <figure class={indice === 0 ? 'hero__tela hero__tela--principal' : 'hero__tela hero__tela--apoio'}>
-              <img src={item.imagem} alt={item.alt} width="1280" height="800" />
+              <img
+                src={item.imagem}
+                alt={item.alt}
+                width="1280"
+                height="800"
+                fetchpriority={indice === 0 ? 'high' : undefined}
+              />
             </figure>
           ))
         }
@@ -72,6 +78,21 @@ const destaques = ['raquel', 'mikael']
           ))
         }
       </div>
+      <nav class="solucoes-home" aria-label="Soluções por tipo de projeto">
+        <p>
+          O mesmo trabalho muda de recorte conforme o projeto. Veja as páginas de{' '}
+          <a href="/solucoes/">soluções</a>
+          {' '}para{' '}
+          <a href="/solucoes/site-para-igrejas/">igrejas</a>,{' '}
+          <a href="/solucoes/site-para-advogados/">advogados</a>,{' '}
+          <a href="/solucoes/site-para-fotografos-e-videomakers/">fotógrafos e videomakers</a>
+          {' '}e{' '}
+          <a href="/solucoes/site-para-organizacoes-sociais/">organizações sociais</a>, além de{' '}
+          <a href="/solucoes/por-que-ter-um-site-profissional/">site profissional</a>
+          {' '}e{' '}
+          <a href="/solucoes/site-identidade-visual-e-marketing-digital/">site, identidade visual e marketing</a>.
+        </p>
+      </nav>
     </div>
   </section>
 
@@ -113,13 +134,21 @@ const destaques = ['raquel', 'mikael']
       <div class="obras">
         {
           portfolio.map((item) => (
-            <a class="obra" href={item.url} target="_blank" rel="noopener noreferrer">
+            <a
+              class="obra"
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-project-name={item.nome}
+              data-destination-url={item.url}
+            >
               <span class="obra__moldura">
                 <img src={item.imagem} alt={item.alt} width="1280" height="800" loading="lazy" />
               </span>
               <span class="obra__meta">
                 <span class="obra__tipo">{item.categoria}</span>
                 <strong>{item.nome}</strong>
+                {item.descricao && <span class="obra__descricao">{item.descricao}</span>}
                 <span class="obra__link">Abrir o site</span>
               </span>
             </a>
@@ -153,7 +182,7 @@ const destaques = ['raquel', 'mikael']
         passo.
       </p>
       <div class="hero__acoes">
-        <a class="btn btn--primario" href={whatsapp} target="_blank" rel="noopener noreferrer">
+        <a class="btn btn--primario" href={whatsapp} target="_blank" rel="noopener noreferrer" data-ga-wa="contato">
           Iniciar conversa no WhatsApp
         </a>
         <a class="btn btn--texto" href={`mailto:${email}`}>{email}</a>

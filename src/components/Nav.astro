@@ -9,7 +9,7 @@ const { whatsapp } = Astro.props
 <header class="topo">
   <div class="wrap topo__barra">
     <a class="topo__marca" href="/" aria-label="Agência Catiteo — início">
-      <img src="/logo.webp" alt="Catiteo" width="220" height="55" />
+      <img src="/logo.webp" alt="Catiteo" width="480" height="119" />
     </a>
     <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu-principal" data-abrir-menu>
       <span class="sr-only" data-menu-rotulo>Abrir menu</span>
@@ -22,7 +22,7 @@ const { whatsapp } = Astro.props
       <a href="/#faq">Dúvidas</a>
       <a href="/solucoes/">Soluções</a>
       <a href="/#contato">Contato</a>
-      <a class="btn btn--primario topo__cta" href={whatsapp} target="_blank" rel="noopener noreferrer">
+      <a class="btn btn--primario topo__cta" href={whatsapp} target="_blank" rel="noopener noreferrer" data-ga-wa="header">
         Falar no WhatsApp
       </a>
     </nav>

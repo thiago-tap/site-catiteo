@@ -131,6 +131,8 @@ export const fallback: Vitrine = {
       url: 'https://adtagqnd52.com.br/',
       imagem: '/portfolio/adtag-qnd-52.webp',
       alt: 'Página inicial do site da ADTAG QND 52',
+      descricao:
+        'Site institucional da igreja, com horários, avisos e um caminho claro para quem chega pela primeira vez.',
       ordem: 1,
     },
     {
@@ -140,6 +142,8 @@ export const fallback: Vitrine = {
       url: 'https://institutoimav.com.br/',
       imagem: '/portfolio/imav.webp',
       alt: 'Página inicial do site do IMAV – Instituto Missionário Alcançando Vidas',
+      descricao:
+        'Site institucional da organização, com missão, atuação e contato organizados para quem pesquisa o trabalho.',
       ordem: 2,
     },
     {
@@ -149,6 +153,8 @@ export const fallback: Vitrine = {
       url: 'https://bernardosales.adv.br/',
       imagem: '/portfolio/bernardo-sales.webp',
       alt: 'Página inicial do site da Bernardo Sales Advocacia',
+      descricao:
+        'Site institucional do escritório, com apresentação sóbria, áreas de atuação legíveis e contato direto.',
       ordem: 3,
     },
     {
@@ -158,6 +164,8 @@ export const fallback: Vitrine = {
       url: 'https://prjoaomarcos.com.br/',
       imagem: '/portfolio/pastor-joao-marcos.webp',
       alt: 'Página inicial do portal do Pastor João Marcos',
+      descricao:
+        'Portal pessoal com a apresentação do ministério e navegação direta para o conteúdo publicado.',
       ordem: 4,
     },
     {
@@ -167,6 +175,8 @@ export const fallback: Vitrine = {
       url: 'https://mikaelfotografo.com.br/',
       imagem: '/portfolio/mikael-vt.webp',
       alt: 'Página inicial do site de fotografia do Mikael Vt',
+      descricao:
+        'Site de fotografia com o trabalho em destaque e um caminho simples para consultar data pelo WhatsApp.',
       ordem: 5,
     },
     {
@@ -176,6 +186,8 @@ export const fallback: Vitrine = {
       url: 'https://maicon-jose.estudiosites.com.br/',
       imagem: '/portfolio/mayck-filmes.webp',
       alt: 'Página inicial do site da Mayck Filmes',
+      descricao:
+        'Site de filmmaking com o trabalho na frente e chamada direta para ver os filmes e pedir contato.',
       ordem: 6,
     },
     {
@@ -185,6 +197,8 @@ export const fallback: Vitrine = {
       url: 'https://raquelmteixeira.adv.br/',
       imagem: '/portfolio/raquel-moreira-teixeira.webp',
       alt: 'Página inicial do site da Raquel Moreira Teixeira',
+      descricao:
+        'Site institucional de advocacia, com apresentação sóbria da atuação e contato direto, sem linguagem de anúncio.',
       ordem: 7,
     },
   ],

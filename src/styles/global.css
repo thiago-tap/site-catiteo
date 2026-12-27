@@ -365,9 +365,28 @@ p {
 }
 
 .obra__tipo,
-.obra__link {
+.obra__link,
+.obra__descricao {
   color: var(--suave);
   font-size: 0.92rem;
+}
+
+.obra__descricao {
+  line-height: 1.45;
+}
+
+.solucoes-home {
+  margin-top: 1.6rem;
+}
+
+.solucoes-home p {
+  max-width: 68ch;
+  margin: 0;
+}
+
+.solucoes-home a {
+  color: var(--texto);
+  text-underline-offset: 0.18em;
 }
 
 .obra strong {
@@ -587,11 +606,14 @@ p {
 
 .consentimento {
   position: fixed;
-  left: 1rem;
-  right: 1rem;
-  bottom: 5.1rem;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.65rem;
   z-index: 55;
-  padding: 1rem;
+  display: grid;
+  gap: 0.4rem;
+  max-height: 130px;
+  padding: 0.55rem 0.7rem;
   background: var(--card);
   border: 1px solid var(--linha);
 }
@@ -600,10 +622,10 @@ p {
   display: none;
 }
 
-.consentimento__rotulo {
-  margin: 0 0 0.3rem;
-  color: var(--texto);
-  font-weight: 700;
+.consentimento__texto {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
 }
 
 .consentimento a {
@@ -612,15 +634,41 @@ p {
 
 .consentimento__acoes {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.consentimento .btn {
+  min-height: 36px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.86rem;
 }
 
 .consentimento .btn--texto,
 .consentimento .btn--linha {
   border: 1px solid var(--linha);
-  padding: 0.7rem 1.15rem;
+  padding: 0.35rem 0.7rem;
   text-decoration: none;
+}
+
+body:has(.consentimento:not([hidden])) .flutuante-wa {
+  bottom: 7.7rem;
+}
+
+@media (max-width: 859px) {
+  .flutuante-wa {
+    right: 0.7rem;
+    padding: 0.7rem;
+  }
+
+  .flutuante-wa__texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
 }
 
 @media (min-width: 860px) {
@@ -693,8 +741,16 @@ p {
   }
 
   .consentimento {
-    left: auto;
-    width: min(420px, calc(100% - 2rem));
+    left: 1rem;
+    right: auto;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    width: min(520px, calc(100% - 7.5rem));
+    max-height: none;
+  }
+
+  body:has(.consentimento:not([hidden])) .flutuante-wa {
+    bottom: 1rem;
   }
 }
 

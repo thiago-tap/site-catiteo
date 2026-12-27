@@ -1,0 +1,46 @@
+---
+---
+
+<script>
+  const PRODUCAO = window.location.hostname === 'catiteo.com' || window.location.hostname === 'www.catiteo.com'
+
+  function enviar(nome: string, params: Record<string, string>) {
+    if (!PRODUCAO || typeof window.gtag !== 'function') return
+    window.gtag('event', nome, params)
+  }
+
+  function placementDoWhatsapp(alvo: HTMLAnchorElement): string {
+    const marcado = alvo.dataset.gaWa
+    if (marcado) return marcado
+    if (alvo.classList.contains('flutuante-wa')) return 'floating'
+    if (alvo.classList.contains('topo__cta')) return 'header'
+    if (alvo.closest('#contato')) return 'contato'
+    if (alvo.closest('.hero')) return 'hero'
+    if (alvo.closest('footer')) return 'footer'
+    if (location.pathname.startsWith('/solucoes')) return 'solucao'
+    return 'contato'
+  }
+
+  document.addEventListener('click', (evento) => {
+    const alvo = (evento.target as Element | null)?.closest('a')
+    if (!(alvo instanceof HTMLAnchorElement)) return
+    const href = alvo.href || ''
+    if (href.includes('wa.me/556132630434')) {
+      enviar('whatsapp_click', {
+        placement: placementDoWhatsapp(alvo),
+        page_path: location.pathname,
+      })
+      return
+    }
+    if (alvo.matches('.obra')) {
+      enviar('portfolio_click', {
+        project_name: alvo.dataset.projectName || alvo.querySelector('strong')?.textContent?.trim() || '',
+        destination_url: alvo.dataset.destinationUrl || href,
+      })
+      return
+    }
+    if (href.startsWith('mailto:')) {
+      enviar('email_click', { page_path: location.pathname })
+    }
+  })
+</script>
