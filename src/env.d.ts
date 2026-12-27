@@ -6,6 +6,9 @@ interface Window {
   __tagsGoogleCarregadas?: boolean
   __carregarTagsGoogle?: () => void
   __consentimentoCatiteo?: 'aceito' | 'recusado'
+  __ga4Carregado?: boolean
+  __gtmCarregado?: boolean
+  __dominioGaProducao?: () => boolean
 }
 
 interface ImportMetaEnv {

@@ -1,3 +1,9 @@
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
 /logo.webp
   Cache-Control: public, max-age=2592000
 
@@ -5,6 +11,12 @@
   Cache-Control: public, max-age=2592000
 
 /logo-escuro.webp
+  Cache-Control: public, max-age=2592000
+
+/logo-escuro.png
+  Cache-Control: public, max-age=2592000
+
+/apple-touch-icon.png
   Cache-Control: public, max-age=2592000
 
 /favicon.png

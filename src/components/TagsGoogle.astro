@@ -1,7 +1,8 @@
 ---
 /**
  * GA4 / GTM com Consent Mode v2.
- * A rede só sobe após o aceite. GA4 e GTM são independentes.
+ * O GA4 só sobe em catiteo.com e www.catiteo.com.
+ * Sem aceite, o gtag.js carrega com consentimento negado e pings anônimos.
  */
 type Props = {
   onde: 'head' | 'body'
@@ -27,7 +28,7 @@ const gtmJson = JSON.stringify(gtmId)
         set:html={`
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:2000});
+        gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
         try{if(localStorage.getItem(${chave})==='aceito'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
       `}
       />
@@ -36,39 +37,47 @@ const gtmJson = JSON.stringify(gtmId)
         data-cfasync="false"
         set:html={`
         (function(gaId,gtmId,chave){
+          function dominioDeProducao(){
+            var host=window.location.hostname;
+            return host==='catiteo.com'||host==='www.catiteo.com';
+          }
           function instalado(){ return !!window.__tagsGoogleCarregadas; }
-          function instalar(){
-            if(instalado()) return;
+          function instalarGa(){
+            if(!gaId || window.__ga4Carregado) return;
+            window.__ga4Carregado=true;
+            var s=document.createElement('script');
+            s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+gaId;
+            s.setAttribute('data-cfasync','false');
+            s.onload=function(){gtag('js',new Date());gtag('config',gaId);};
+            s.onerror=function(){ window.__ga4Carregado=false; };
+            document.head.appendChild(s);
+          }
+          function instalarGtm(){
+            if(!gtmId || window.__gtmCarregado) return;
             var aceite=window.__consentimentoCatiteo==='aceito';
             if(!aceite){try{aceite=localStorage.getItem(chave)==='aceito';}catch(e){}}
             if(!aceite) return;
-            window.__tagsGoogleCarregadas=true;
-            function falhou(){ window.__tagsGoogleCarregadas=false; }
-            if(gtmId){
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-                var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-                j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-                j.setAttribute('data-cfasync','false');
-                j.onerror=falhou;
-                f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer',gtmId);
-            }
-            if(gaId){
-              var s=document.createElement('script');
-              s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+gaId;
-              s.setAttribute('data-cfasync','false');
-              s.onload=function(){gtag('js',new Date());gtag('config',gaId);};
-              s.onerror=falhou;
-              document.head.appendChild(s);
-            }
+            window.__gtmCarregado=true;
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+              var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+              j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+              j.setAttribute('data-cfasync','false');
+              j.onerror=function(){ window.__gtmCarregado=false; };
+              f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer',gtmId);
+          }
+          function instalar(){
+            if(!dominioDeProducao()) return;
+            instalarGa();
+            instalarGtm();
+            window.__tagsGoogleCarregadas=Boolean(window.__ga4Carregado||window.__gtmCarregado);
           }
           window.__carregarTagsGoogle=instalar;
-          function agendar(){
-            if('requestIdleCallback' in window) requestIdleCallback(instalar,{timeout:2500});
-            else setTimeout(instalar,1);
+          window.__dominioGaProducao=dominioDeProducao;
+          if(dominioDeProducao()){
+            if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',instalar,{once:true});
+            else instalar();
           }
-          if(document.readyState==='complete') agendar();
-          else window.addEventListener('load',agendar,{once:true});
           window.addEventListener('storage',function(ev){
             if(ev.key!==chave) return;
             if(ev.newValue==='aceito'){

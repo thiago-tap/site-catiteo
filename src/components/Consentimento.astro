@@ -22,20 +22,17 @@ const ativo = Boolean(gaId || gtmId)
       data-gtm={gtmId}
       hidden
     >
-      <p id="consentimento-titulo" class="consentimento__rotulo">Privacidade</p>
+      <p id="consentimento-titulo" class="sr-only">Cookies de análise</p>
       <p id="consentimento-texto" class="consentimento__texto">
-        Usamos cookies de análise do Google para entender como o site é visitado. Eles só são ativados se você
-        aceitar.{' '}
-        <a href="/politica-de-cookies/">Política de cookies</a>
-        {' · '}
-        <a href="/politica-de-privacidade/">Privacidade</a>
+        Cookies de análise só depois do aceite.{' '}
+        <a href="/politica-de-cookies/">Política</a>
       </p>
       <div class="consentimento__acoes">
-        <button type="button" class="btn btn--primario" data-consentir="aceito">
-          Aceitar
-        </button>
         <button type="button" class="btn btn--texto" data-consentir="recusado">
           Recusar
+        </button>
+        <button type="button" class="btn btn--primario" data-consentir="aceito">
+          Aceitar
         </button>
       </div>
     </div>
@@ -75,11 +72,9 @@ const ativo = Boolean(gaId || gtmId)
             banner.hidden = true
             conceder()
           } else if (valor === 'recusado') {
-            const jaCarregou = Boolean(window.__tagsGoogleCarregadas)
             window.__consentimentoCatiteo = 'recusado'
             banner.hidden = true
             window.gtag!('consent', 'update', { analytics_storage: 'denied' })
-            if (jaCarregou) location.reload()
           } else {
             banner.hidden = false
             window.gtag!('consent', 'update', { analytics_storage: 'denied' })

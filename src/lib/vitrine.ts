@@ -55,6 +55,7 @@ export type Vitrine = {
     url: string
     imagem: string
     alt: string
+    descricao?: string
     ordem: number
   }>
   faq?: Array<{ id: string; pergunta: string; resposta: string; ordem: number }>
