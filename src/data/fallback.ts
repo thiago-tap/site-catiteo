@@ -183,7 +183,7 @@ export const fallback: Vitrine = {
       id: 'mayck',
       nome: 'Mayck Filmes',
       categoria: 'Vídeo e Filmmaking',
-      url: 'https://maicon-jose.estudiosites.com.br/',
+      url: 'https://mayck.com.br/',
       imagem: '/portfolio/mayck-filmes.webp',
       alt: 'Página inicial do site da Mayck Filmes',
       descricao:
