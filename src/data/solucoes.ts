@@ -269,7 +269,7 @@ export const solucoes: Solucao[] = [
       {
         titulo: 'Mikael Vt e Mayck Filmes',
         paragrafos: [
-          'Mikael Vt, fotógrafo, está em mikaelfotografo.com.br. Mayck Filmes, filmmaker, está em maicon-jose.estudiosites.com.br. Os dois sites colocam o trabalho na frente e deixam a consulta de disponibilidade a um toque.',
+          'Mikael Vt, fotógrafo, está em mikaelfotografo.com.br. Mayck Filmes, filmmaker, está em mayck.com.br. Os dois sites colocam o trabalho na frente e deixam a consulta de disponibilidade a um toque.',
           'São projetos reais do portfólio da Catiteo, com a mesma lógica: primeira dobra clara, navegação curta e conversa no WhatsApp.',
         ],
       },
@@ -289,7 +289,7 @@ export const solucoes: Solucao[] = [
       },
       {
         nome: 'Mayck Filmes',
-        href: 'https://maicon-jose.estudiosites.com.br/',
+        href: 'https://mayck.com.br/',
         texto: 'Site de filmmaking com apresentação direta e chamada para ver os filmes.',
       },
     ],
