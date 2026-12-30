@@ -19,12 +19,12 @@ function comSeguranca(resposta: Response): Response {
  * para canonical, sitemap e robots. O host de revisão permanece no ar.
  */
 export const onRequest = defineMiddleware(async (context, next) => {
-  const legado = destinoDoCaminho(context.url)
+  const legado = destinoDoCaminho(context.url, context.request.method)
   if (legado) {
     return comSeguranca(
       new Response(null, {
         status: legado.status,
-        headers: { Location: urlDeDestino(legado.para, context.url.origin) },
+        headers: { Location: urlDeDestino(legado.para, context.url) },
       }),
     )
   }
