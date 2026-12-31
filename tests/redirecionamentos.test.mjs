@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { destinoDoCaminho, urlDeDestino } from '../src/lib/redirecionamentos.ts'
 
@@ -54,8 +55,20 @@ test('redireciona /contato e /contato/ para a âncora da home', () => {
 })
 
 test('redireciona sitemaps antigos para o sitemap atual', () => {
-  for (const caminho of ['/post-sitemap.xml', '/category-sitemap.xml', '/author-sitemap.xml']) {
-    assert.deepEqual(destino(caminho), { para: '/sitemap.xml', status: 301 }, caminho)
+  for (const caminho of [
+    '/post-sitemap.xml',
+    '/post-sitemap.xml/',
+    '/category-sitemap.xml',
+    '/category-sitemap.xml/',
+    '/author-sitemap.xml',
+    '/author-sitemap.xml/',
+    '/index.html/',
+    '/sitemap_index.xml/',
+  ]) {
+    const esperado = caminho.startsWith('/index.html')
+      ? { para: '/', status: 301 }
+      : { para: '/sitemap.xml', status: 301 }
+    assert.deepEqual(destino(caminho), esperado, caminho)
   }
 })
 
@@ -113,6 +126,26 @@ test('preserva a query string no redirecionamento', () => {
     status: 301,
     location: 'https://catiteo.estudiosites.com.br/?utm_campaign=rodape#contato',
   })
+})
+
+test('o middleware monta o Location com a URL completa, não só a origem', () => {
+  const middleware = readFileSync(new URL('../src/middleware.ts', import.meta.url), 'utf8')
+  assert.match(middleware, /urlDeDestino\(\s*legado\.para,\s*context\.url\s*\)/)
+  assert.doesNotMatch(middleware, /urlDeDestino\(\s*legado\.para,\s*context\.url\.origin\s*\)/)
+})
+
+test('redireciona /?p= da home sem loop', () => {
+  assert.deepEqual(destinoAbsoluto('/?p=123'), {
+    para: '/',
+    status: 301,
+    location: 'https://catiteo.estudiosites.com.br/',
+  })
+  assert.deepEqual(destinoAbsoluto('/?p=123&utm_source=wp'), {
+    para: '/',
+    status: 301,
+    location: 'https://catiteo.estudiosites.com.br/?utm_source=wp',
+  })
+  assert.equal(destino('/'), null)
 })
 
 test('não redireciona arquivos, endpoints nem a home', () => {

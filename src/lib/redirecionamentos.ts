@@ -77,11 +77,12 @@ function pareceArquivoOuEndpoint(caminho: string): boolean {
 }
 
 function ehArquivoDoSiteAtual(caminho: string): boolean {
-  if (ARQUIVOS_ATUAIS.has(caminho)) return true
-  if (caminho === '/_astro' || caminho.startsWith('/_astro/')) return true
-  if (!pareceArquivoOuEndpoint(caminho)) return false
-  if (caminho in FIXOS) return false
-  if (SITEMAP_ANTIGO.test(caminho)) return false
+  const chave = semBarra(caminho)
+  if (ARQUIVOS_ATUAIS.has(caminho) || ARQUIVOS_ATUAIS.has(chave)) return true
+  if (caminho === '/_astro' || caminho.startsWith('/_astro/') || chave === '/_astro') return true
+  if (!pareceArquivoOuEndpoint(caminho) && !pareceArquivoOuEndpoint(chave)) return false
+  if (caminho in FIXOS || chave in FIXOS) return false
+  if (SITEMAP_ANTIGO.test(caminho) || SITEMAP_ANTIGO.test(chave)) return false
   return true
 }
 
@@ -142,9 +143,21 @@ export function destinoDoCaminho(
   return null
 }
 
+function mesmoEndereco(a: URL, b: URL): boolean {
+  return a.origin === b.origin && a.pathname === b.pathname && a.search === b.search && a.hash === b.hash
+}
+
 export function urlDeDestino(para: string, origem: URL | string): string {
   const base = typeof origem === 'string' ? origem : origem.origin
   const destino = new URL(para, base)
-  if (typeof origem !== 'string') destino.search = origem.search
+  if (typeof origem !== 'string') {
+    destino.search = origem.search
+    const origemEhHome = origem.pathname === '/' || origem.pathname === ''
+    const destinoEhHome = destino.pathname === '/' || destino.pathname === ''
+    if (origemEhHome && destinoEhHome && origem.searchParams.has('p')) {
+      destino.searchParams.delete('p')
+    }
+    if (mesmoEndereco(destino, origem)) destino.search = ''
+  }
   return destino.toString()
 }
